@@ -1,4 +1,4 @@
-import { W, H, formatTime, SKILLS } from './constants.js';
+import { W, H, formatTime, SKILLS, STORAGE_KEY } from './constants.js';
 import { Terrain, createPackBackdrops } from './terrain.js';
 import { LEVELS } from './levels.js';
 import { renderScene, makeSkillSvg } from './renderer.js';
@@ -40,7 +40,22 @@ let paused = false;
 let releaseRate = 50;
 let progress = {};
 let activePackTab = 0;
-function showToast() {}
+
+function loadProgress() {
+  try { progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch { progress = {}; }
+}
+function saveProgress() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch {}
+}
+let toastTimer = null;
+function showToast(msg, ms = 2400) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), ms);
+}
+loadProgress();
 
 function updateHud() {
   if (!currentLevel) return;
@@ -74,6 +89,26 @@ function updateControlButtons() {
   document.getElementById('speedTxt').textContent = speedMul + 'X';
 }
 
+function finishLevel() {
+  state = 'result';
+  const won = savedCount >= currentLevel.required;
+  let starsGot = 0;
+  if (won) {
+    starsGot = savedCount >= currentLevel.total ? 3 : (savedCount >= currentLevel.required + 2 ? 2 : 1);
+    if ((progress[currentLevel.id] || 0) < starsGot) {
+      progress[currentLevel.id] = starsGot;
+      saveProgress();
+    }
+  }
+  document.getElementById('resTitle').textContent = won ? 'SLEIGH SAVED!' : 'TRY AGAIN!';
+  document.getElementById('resStars').textContent = '★'.repeat(starsGot) + '☆'.repeat(3 - starsGot);
+  document.getElementById('resSaved').textContent = savedCount + '/' + currentLevel.total;
+  document.getElementById('resReq').textContent = currentLevel.required;
+  document.getElementById('resTime').textContent = formatTime(timeRemaining);
+  document.getElementById('resMsg').textContent = won ? 'GREAT JOB! ONWARD TO THE NEXT STAGE.' : 'NEED MORE ELVES AT THE SLEIGH CABIN.';
+  document.getElementById('resultOverlay').classList.remove('hidden');
+}
+
 function startLevel(idx, customObj = null) {
   currentLevelIdx = idx;
   currentLevel = customObj || LEVELS[idx] || LEVELS[0];
@@ -98,6 +133,8 @@ function startLevel(idx, customObj = null) {
   renderToolbar();
   updateHud();
   updateControlButtons();
+  document.getElementById('resultOverlay').classList.add('hidden');
+  if (currentLevel.hint) showToast(currentLevel.hint, 3600);
 }
 
 function simStep() {
@@ -132,6 +169,7 @@ function simStep() {
     if (state === 'playing') {
       timeRemaining = Math.max(0, timeRemaining - 1 / 60);
       updateHud();
+      if (timeRemaining <= 0 || (spawnedCount >= currentLevel.total && elves.every(e => e.state === 'dead' || e.state === 'saved'))) finishLevel();
     }
   }
 }
@@ -172,6 +210,9 @@ document.getElementById('btnStartPlay').addEventListener('click', () => {
   document.getElementById('titleOverlay').classList.add('hidden');
   startLevel(0);
 });
+
+document.getElementById('btnNextLvl').addEventListener('click', () => startLevel((currentLevelIdx + 1) % LEVELS.length));
+document.getElementById('btnRetryLvl').addEventListener('click', () => startLevel(currentLevelIdx));
 
 window.addEventListener('keydown', ev => {
   const n = Number(ev.key);

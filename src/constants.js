@@ -16,6 +16,8 @@ export const SKILLS = [
   { id: 'firework',  name: 'BOOM',  key: '6' }
 ];
 
+export const STORAGE_KEY = 'elf_rescue_91_v2';
+
 export function formatTime(sec) {
   const s = Math.max(0, Math.ceil(sec));
   const m = (s / 60) | 0;

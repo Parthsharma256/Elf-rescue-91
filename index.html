@@ -21,6 +21,7 @@
 
     <main class="stage-wrap" id="stageWrap">
       <canvas id="game" width="320" height="180"></canvas>
+      <div id="toast"></div>
 
       <!-- FRAMELESS ARCADE TITLE OVERLAY -->
       <div class="overlay" id="titleOverlay">
@@ -31,6 +32,24 @@
           </div>
         </div>
         <div class="arcade-foot">1991 NORTH POLE WORKS</div>
+      </div>
+
+      <!-- RESULT OVERLAY -->
+      <div class="overlay hidden" id="resultOverlay">
+        <div class="modal">
+          <h2 class="title-logo" id="resTitle">SLEIGH SAVED!</h2>
+          <div class="stars-big" id="resStars">★★★</div>
+          <div class="res-grid">
+            <div class="res-cell"><span>SAVED</span><b id="resSaved">0/0</b></div>
+            <div class="res-cell"><span>GOAL</span><b id="resReq">0</b></div>
+            <div class="res-cell"><span>TIME</span><b id="resTime">0:00</b></div>
+          </div>
+          <p id="resMsg"></p>
+          <div class="btn-row">
+            <button class="btn-primary" id="btnNextLvl">NEXT STAGE</button>
+            <button class="btn-secondary" id="btnRetryLvl">RETRY</button>
+          </div>
+        </div>
       </div>
     </main>
     <!-- SLIM HARDWARE CHASSIS FOOTER STRIP -->

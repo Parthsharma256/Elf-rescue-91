@@ -2,6 +2,7 @@ import { W, H } from './constants.js';
 import { Terrain, createPackBackdrops } from './terrain.js';
 import { LEVELS } from './levels.js';
 import { renderScene } from './renderer.js';
+import { createElf, stepElf, findElfAt } from './physics.js';
 
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
@@ -70,6 +71,30 @@ function simStep() {
     f.x += packCfg.wind;
     if (f.y > H) { f.y = -2; f.x = Math.random() * W; }
     if (f.x < 0) f.x += W;
+  }
+  if (state === 'playing' || state === 'title') {
+    if (currentLevel && spawnedCount < currentLevel.total) {
+      spawnTimer--;
+      if (spawnTimer <= 0) {
+        elves.push(createElf(currentLevel.hatch.x, currentLevel.hatch.y + 5));
+        spawnedCount++;
+        spawnTimer = 55;
+      }
+    }
+    const env = {
+      terrain, elves, particles, audio: null,
+      onSaved: () => { savedCount++; },
+      onLost: () => { lostCount++; }
+    };
+    for (const e of elves) stepElf(e, currentLevel, env);
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx; p.y += p.vy; p.vy += p.g; p.life--;
+      if (p.life <= 0) particles.splice(i, 1);
+    }
+    if (state === 'playing') {
+      timeRemaining = Math.max(0, timeRemaining - 1 / 60);
+    }
   }
 }
 

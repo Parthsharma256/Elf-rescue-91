@@ -47,6 +47,58 @@ function drawExitCabin(ctx, x, y, tickCount) {
   }
 }
 
+function drawElf(ctx, e) {
+  const x = e.x | 0, y = e.y | 0;
+  const leg = (e.anim >> 2) % 2;
+
+  if (e.hasChute && e.action === 'fall' && e.fallDist > 9) {
+    ctx.fillStyle = '#141824'; ctx.fillRect(x - 6, y - 18, 12, 4);
+    ctx.fillStyle = '#e63946'; ctx.fillRect(x - 5, y - 17, 10, 3);
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(x - 2, y - 17, 4, 3);
+    ctx.fillStyle = '#ffd166';
+    ctx.fillRect(x - 4, y - 14, 1, 4); ctx.fillRect(x + 3, y - 14, 1, 4);
+  }
+
+  ctx.fillStyle = '#141824'; ctx.fillRect(x - 3, y - 9, 6, 9);
+  ctx.fillStyle = '#3b2416';
+  if (e.action === 'blocker') {
+    ctx.fillRect(x - 3, y - 2, 2, 2); ctx.fillRect(x + 1, y - 2, 2, 2);
+  } else {
+    ctx.fillRect(x - 2 + (leg ? 1 : 0), y - 2, 2, 2);
+    ctx.fillRect(x + (leg ? 0 : 1), y - 2, 2, 2);
+  }
+
+  ctx.fillStyle = e.action === 'blocker' ? '#e63946' : '#2ec474';
+  ctx.fillRect(x - 2, y - 6, 4, 4);
+  ctx.fillStyle = '#ffd166'; ctx.fillRect(x - 2, y - 4, 4, 1);
+
+  if (e.action === 'blocker') {
+    ctx.fillStyle = '#ffe0bd';
+    ctx.fillRect(x - 4, y - 6, 2, 2); ctx.fillRect(x + 2, y - 6, 2, 2);
+    ctx.fillStyle = '#e63946'; ctx.fillRect(x - 5, y - 9, 3, 3);
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(x - 4, y - 8, 1, 1);
+  } else if (e.action === 'digger' || e.action === 'basher') {
+    ctx.fillStyle = '#ffd166';
+    ctx.fillRect(x + e.dir * 2, y - 5 + (leg ? 2 : -1), 3, 2);
+  } else if (e.action === 'builder') {
+    ctx.fillStyle = '#ff4d6d'; ctx.fillRect(x + e.dir * 2, y - 5, 3, 2);
+  }
+
+  ctx.fillStyle = '#ffe0bd'; ctx.fillRect(x - 2, y - 8, 4, 2);
+  ctx.fillStyle = '#141824'; ctx.fillRect(e.dir > 0 ? x + 1 : x - 2, y - 8, 1, 1);
+
+  ctx.fillStyle = '#f1faee'; ctx.fillRect(x - 2, y - 9, 4, 1);
+  ctx.fillStyle = '#e63946'; ctx.fillRect(x - 2, y - 11, 4, 2);
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(e.dir > 0 ? x - 3 : x + 2, y - 11, 1, 2);
+
+  if (e.fireworkTimer > 0) {
+    const secs = Math.ceil(e.fireworkTimer / 25);
+    ctx.fillStyle = '#141824'; ctx.fillRect(x - 4, y - 20, 8, 8);
+    ctx.fillStyle = '#ffd166'; ctx.font = 'bold 7px monospace'; ctx.textAlign = 'center';
+    ctx.fillText(String(secs), x, y - 14);
+  }
+}
+
 export function renderScene(ctx, miniCtx, g) {
   const { packBackdrops, terrain, stars, snowflakes, tickCount, currentLevel, elves, particles, hoveredElf, selectedSkill, state, skillCounts } = g;
   const packId = currentLevel ? (currentLevel.pack || 0) : 0;
@@ -67,4 +119,5 @@ export function renderScene(ctx, miniCtx, g) {
     drawHatch(ctx, currentLevel.hatch.x, currentLevel.hatch.y);
     drawExitCabin(ctx, currentLevel.exit.x, currentLevel.exit.y, tickCount);
   }
+  for (const e of elves) drawElf(ctx, e);
 }

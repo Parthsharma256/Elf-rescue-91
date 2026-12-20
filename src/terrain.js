@@ -111,6 +111,22 @@ export class Terrain {
     }
     return { carved, hitSteel };
   }
+  carveCircle(cx, cy, radius) {
+    const r2 = radius * radius;
+    let carved = 0;
+    for (let dy = -radius; dy <= radius; dy++) {
+      for (let dx = -radius; dx <= radius; dx++) {
+        if (dx * dx + dy * dy <= r2) {
+          const m = this.get(cx + dx, cy + dy);
+          if (m === MAT_SNOW || m === MAT_BRIDGE) {
+            this.setPixel(cx + dx, cy + dy, MAT_AIR, 0, 0, 0, 0);
+            carved++;
+          }
+        }
+      }
+    }
+    return carved;
+  }
   placeBrick(x0, y0, w, h, stripeFlip) {
     for (let y = y0; y < y0 + h; y++) {
       for (let x = x0; x < x0 + w; x++) {

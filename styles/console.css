@@ -184,6 +184,93 @@ canvas#game {
     text-overflow: ellipsis;
   }
 
+.command-rail {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 7px;
+    padding: 8px 9px;
+    background-color: var(--rail-bg);
+    background-image: radial-gradient(var(--rail-dot) 1px, transparent 1px);
+    background-size: 4px 4px;
+    border-left: 3px solid var(--bezel-ink);
+    box-shadow: inset 2px 0 0 var(--rail-hi);
+    min-height: 0;
+    overflow: hidden;
+  }
+
+.rail-pane {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-height: 0;
+  }
+
+.brand-plate {
+    text-align: center;
+    padding: 2px 0 0;
+    flex-shrink: 0;
+  }
+
+.brand-wordmark {
+    margin: 0;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 14px;
+    font-weight: 900;
+    line-height: 1.28;
+    color: var(--led-gold);
+    letter-spacing: 0.02em;
+    text-shadow:
+      2px 0 0 #7a1018,
+      -2px 0 0 #7a1018,
+      0 2px 0 #7a1018,
+      0 -2px 0 #7a1018,
+      2px 2px 0 #14080a;
+  }
+
+.brand-wordmark .yr { color: #ff595e; }
+
+.led-panel {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    background: var(--led-bg);
+    border-top: 3px solid #090604;
+    border-left: 3px solid #090604;
+    border-right: 2px solid var(--rail-hi);
+    border-bottom: 2px solid var(--rail-hi);
+    padding: 4px 5px 3px;
+    flex-shrink: 0;
+  }
+
+.led-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1;
+  }
+
+.led-lbl {
+    font-family: 'Silkscreen', monospace;
+    font-size: 8px;
+    font-weight: 700;
+    color: #d69854;
+    margin-bottom: 2px;
+  }
+
+.led-val {
+    font-family: 'VT323', monospace;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 0.92;
+    color: var(--led-amber);
+    font-variant-numeric: tabular-nums;
+  }
+
+.led-cell.saved .led-val { color: var(--led-green); }
+
+.led-cell.timer .led-val { color: var(--led-gold); }
+
 @keyframes tutBlink {
     0%   { box-shadow: 0 0 0 2px #ffd166; }
     100% { box-shadow: 0 0 0 2px #ff3b3b; }

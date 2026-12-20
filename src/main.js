@@ -1,4 +1,4 @@
-import { W, H } from './constants.js';
+import { W, H, formatTime } from './constants.js';
 import { Terrain, createPackBackdrops } from './terrain.js';
 import { LEVELS } from './levels.js';
 import { renderScene } from './renderer.js';
@@ -42,6 +42,13 @@ let progress = {};
 let activePackTab = 0;
 function showToast() {}
 
+function updateHud() {
+  if (!currentLevel) return;
+  document.getElementById('hudOut').textContent = spawnedCount + '/' + currentLevel.total;
+  document.getElementById('hudSaved').textContent = savedCount + '/' + currentLevel.required;
+  document.getElementById('hudTime').textContent = formatTime(timeRemaining);
+}
+
 function startLevel(idx, customObj = null) {
   currentLevelIdx = idx;
   currentLevel = customObj || LEVELS[idx] || LEVELS[0];
@@ -61,6 +68,7 @@ function startLevel(idx, customObj = null) {
   state = 'playing';
   document.getElementById('hudLevelNum').textContent = currentLevel.code;
   document.getElementById('hudLevelName').textContent = currentLevel.name;
+  updateHud();
 }
 
 function simStep() {
@@ -94,6 +102,7 @@ function simStep() {
     }
     if (state === 'playing') {
       timeRemaining = Math.max(0, timeRemaining - 1 / 60);
+      updateHud();
     }
   }
 }

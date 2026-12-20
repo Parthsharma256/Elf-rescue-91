@@ -130,6 +130,46 @@ export function createPackBackdrops() {
         px(x, y, col[0], col[1], col[2]);
       }
     }
+    // Hand-plotted pixel crescent moon
+    const mx = 276, my = 24;
+    for (let dy = -10; dy <= 10; dy++) {
+      for (let dx = -10; dx <= 10; dx++) {
+        if (dx * dx + dy * dy <= 88 && (dx - 4) * (dx - 4) + (dy + 2) * (dy + 2) > 70) {
+          const hi = dy < 0 && dx < 2;
+          px(mx + dx, my + dy, hi ? 255 : 244, hi ? 236 : 202, hi ? 156 : 96);
+        }
+      }
+    }
+  
+    // Stepped pixel mountains
+    const peaks = [[0,128],[46,86],[96,122],[156,78],[218,118],[274,88],[320,116]];
+    for (let x = 0; x < W; x++) {
+      let yTop = 120;
+      for (let i = 0; i < peaks.length - 1; i++) {
+        const [x1, y1] = peaks[i], [x2, y2] = peaks[i + 1];
+        if (x >= x1 && x <= x2) { yTop = (y1 + ((y2 - y1) * (x - x1)) / (x2 - x1)) | 0; break; }
+      }
+      for (let y = yTop; y < H; y++) {
+        const depth = y - yTop;
+        if (depth < 5 && yTop < 106) px(x, y, 178, 208, 240);
+        else if (depth < 8 && yTop < 106 && ((x + y) & 1) === 0) px(x, y, 118, 152, 198);
+        else px(x, y, 36, 54, 96);
+      }
+    }
+  
+    // Pixel pine silhouettes
+    for (let tx = 8; tx < W; tx += 26) {
+      const base = 148 + ((tx * 11) % 16);
+      for (let ty = base; ty < base + 14; ty++) { px(tx, ty, 20, 32, 58); px(tx + 1, ty, 20, 32, 58); }
+      for (let row = 0; row < 18; row++) {
+        const half = ((row % 6) + (row / 5 | 0) * 2) | 0;
+        const y = base - 18 + row;
+        for (let dx = -half; dx <= half + 1; dx++) {
+          if ((row % 6) === 0 && Math.abs(dx) <= 1) px(tx + dx, y, 166, 202, 236);
+          else px(tx + dx, y, 22, 44, 74);
+        }
+      }
+    }
     g.putImageData(img, 0, 0);
     return c;
   });

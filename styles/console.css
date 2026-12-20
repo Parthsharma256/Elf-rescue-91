@@ -355,6 +355,85 @@ canvas#game {
     line-height: 1;
   }
 
+.nuke-housing {
+    padding: 4px;
+    background: repeating-linear-gradient(
+      -45deg,
+      #1b1e26 0px,
+      #1b1e26 4px,
+      #591118 4px,
+      #591118 8px
+    );
+    border-top: 2px solid #0b0d12;
+    border-left: 2px solid #0b0d12;
+    border-right: 2px solid var(--rail-hi);
+    border-bottom: 2px solid var(--rail-hi);
+    flex-shrink: 0;
+  }
+
+.nuke-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 5px 8px;
+    background: var(--nuke-red);
+    color: #fff;
+    border-top: 3px solid var(--nuke-hi);
+    border-left: 3px solid var(--nuke-hi);
+    border-right: 3px solid var(--nuke-lo);
+    border-bottom: 3px solid var(--nuke-lo);
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+    cursor: pointer;
+    text-shadow: 1px 1px 0 #520006;
+  }
+
+.nuke-btn:hover { background: #ff1e30; }
+
+.nuke-btn:active { transform: translateY(1px); }
+
+.transport-row {
+    display: grid;
+    grid-template-columns: 1.25fr 0.85fr 1.1fr;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+
+.ctrl-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 6px 3px;
+    background: var(--key-face);
+    color: var(--ink-dark);
+    border-top: 3px solid var(--key-hi);
+    border-left: 3px solid var(--key-hi);
+    border-right: 3px solid var(--key-lo);
+    border-bottom: 3px solid var(--key-lo);
+    font-family: 'Silkscreen', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+.ctrl-btn:hover { background: #b1bddb; }
+
+.ctrl-btn:active { transform: translateY(1px); }
+
+.ctrl-btn.active {
+    background: var(--key-active);
+    border-top-color: var(--key-active-hi);
+    border-left-color: var(--key-active-hi);
+    border-right-color: var(--key-active-lo);
+    border-bottom-color: var(--key-active-lo);
+    color: #1a0f00;
+  }
+
 @keyframes startPulse {
     0% { background: #ecab37; }
     100% { background: #ffc44d; }

@@ -66,6 +66,14 @@ function renderToolbar() {
   });
 }
 
+function updateControlButtons() {
+  document.getElementById('btnPause').classList.toggle('active', paused);
+  document.getElementById('pauseIco').textContent = paused ? '>' : '||';
+  document.getElementById('pauseTxt').textContent = paused ? 'PLAY' : 'PAUSE';
+  document.getElementById('btnSpeed').classList.toggle('active', speedMul > 1);
+  document.getElementById('speedTxt').textContent = speedMul + 'X';
+}
+
 function startLevel(idx, customObj = null) {
   currentLevelIdx = idx;
   currentLevel = customObj || LEVELS[idx] || LEVELS[0];
@@ -89,6 +97,7 @@ function startLevel(idx, customObj = null) {
   if (firstAvail) selectedSkill = firstAvail.id;
   renderToolbar();
   updateHud();
+  updateControlButtons();
 }
 
 function simStep() {
@@ -152,12 +161,22 @@ canvas.addEventListener('pointerdown', ev => {
   }
 });
 
+document.getElementById('btnPause').addEventListener('click', () => { paused = !paused; updateControlButtons(); });
+document.getElementById('btnSpeed').addEventListener('click', () => { speedMul = speedMul === 1 ? 2 : 1; updateControlButtons(); });
+document.getElementById('btnRestart').addEventListener('click', () => startLevel(currentLevelIdx));
+document.getElementById('btnNuke').addEventListener('click', () => {
+  for (const e of elves) { if (e.state !== 'dead' && e.state !== 'saved' && !e.bomberTimer) e.bomberTimer = 30; }
+});
+
 window.addEventListener('keydown', ev => {
   const n = Number(ev.key);
   if (n >= 1 && n <= 6) {
     selectedSkill = SKILLS[n - 1].id;
     renderToolbar();
   }
+  if (ev.code === 'Space') { ev.preventDefault(); paused = !paused; updateControlButtons(); }
+  if (ev.key === 'f' || ev.key === 'F') { speedMul = speedMul === 1 ? 2 : 1; updateControlButtons(); }
+  if (ev.key === 'r' || ev.key === 'R') startLevel(currentLevelIdx);
 });
 
 startLevel(0);

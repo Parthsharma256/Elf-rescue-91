@@ -1,8 +1,8 @@
-import { W, H, formatTime } from './constants.js';
+import { W, H, formatTime, SKILLS } from './constants.js';
 import { Terrain, createPackBackdrops } from './terrain.js';
 import { LEVELS } from './levels.js';
-import { renderScene } from './renderer.js';
-import { createElf, stepElf, findElfAt } from './physics.js';
+import { renderScene, makeSkillSvg } from './renderer.js';
+import { createElf, stepElf, findElfAt, spawnParticles, assignSkillToElf } from './physics.js';
 
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
@@ -49,6 +49,23 @@ function updateHud() {
   document.getElementById('hudTime').textContent = formatTime(timeRemaining);
 }
 
+function renderToolbar() {
+  const row = document.getElementById('skillsRow');
+  row.innerHTML = '';
+  SKILLS.forEach(sk => {
+    const cnt = skillCounts[sk.id] || 0;
+    const btn = document.createElement('button');
+    btn.className = 'skill-btn' + (selectedSkill === sk.id ? ' selected' : '') + (cnt <= 0 ? ' empty' : '');
+    btn.innerHTML = `<span class="skill-key">${sk.key}</span><span class="skill-cnt">${String(cnt).padStart(2, '0')}</span><span class="skill-icon">${makeSkillSvg(sk.id)}</span><span class="skill-name">${sk.name}</span>`;
+    btn.addEventListener('click', () => {
+      if (cnt <= 0) return;
+      selectedSkill = sk.id;
+      renderToolbar();
+    });
+    row.appendChild(btn);
+  });
+}
+
 function startLevel(idx, customObj = null) {
   currentLevelIdx = idx;
   currentLevel = customObj || LEVELS[idx] || LEVELS[0];
@@ -68,6 +85,9 @@ function startLevel(idx, customObj = null) {
   state = 'playing';
   document.getElementById('hudLevelNum').textContent = currentLevel.code;
   document.getElementById('hudLevelName').textContent = currentLevel.name;
+  const firstAvail = SKILLS.find(s => (skillCounts[s.id] || 0) > 0);
+  if (firstAvail) selectedSkill = firstAvail.id;
+  renderToolbar();
   updateHud();
 }
 
@@ -122,6 +142,15 @@ function getCanvasCoords(ev) {
   const cy = ev.touches ? ev.touches[0].clientY : ev.clientY;
   return { x: ((cx - r.left) / r.width) * W, y: ((cy - r.top) / r.height) * H };
 }
+
+canvas.addEventListener('pointerdown', ev => {
+  const pt = getCanvasCoords(ev);
+  if (state !== 'playing') return;
+  const target = findElfAt(elves, pt.x, pt.y);
+  if (target && assignSkillToElf(target, selectedSkill, skillCounts, particles, showToast)) {
+    renderToolbar();
+  }
+});
 
 startLevel(0);
 

@@ -1,5 +1,17 @@
 import { W, H } from './constants.js';
 
+export function makeSkillSvg(id) {
+  const svgs = {
+    blocker:   '<svg class="skill-icon" viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12" fill="#141824"/><rect x="3" y="3" width="4" height="3" fill="#4f5d84"/><rect x="8" y="3" width="5" height="3" fill="#4f5d84"/><rect x="3" y="7" width="6" height="3" fill="#3a4566"/><rect x="10" y="7" width="3" height="3" fill="#3a4566"/><rect x="3" y="11" width="4" height="2" fill="#4f5d84"/><rect x="8" y="11" width="5" height="2" fill="#4f5d84"/></svg>',
+    builder:   '<svg class="skill-icon" viewBox="0 0 16 16"><rect x="1" y="11" width="6" height="3" fill="#141824"/><rect x="2" y="12" width="4" height="1" fill="#e63946"/><rect x="4" y="8" width="6" height="3" fill="#141824"/><rect x="5" y="9" width="4" height="1" fill="#ffffff"/><rect x="7" y="5" width="6" height="3" fill="#141824"/><rect x="8" y="6" width="4" height="1" fill="#e63946"/><rect x="10" y="2" width="5" height="3" fill="#141824"/><rect x="11" y="3" width="3" height="1" fill="#ffffff"/></svg>',
+    digger:    '<svg class="skill-icon" viewBox="0 0 16 16"><rect x="7" y="1" width="2" height="10" fill="#141824"/><rect x="7" y="2" width="2" height="8" fill="#6e3f19"/><rect x="3" y="9" width="10" height="4" fill="#141824"/><rect x="4" y="10" width="8" height="2" fill="#4b5980"/><rect x="6" y="12" width="4" height="3" fill="#141824"/><rect x="7" y="12" width="2" height="2" fill="#eef2ff"/></svg>',
+    basher:    '<svg class="skill-icon" viewBox="0 0 16 16"><rect x="1" y="7" width="10" height="3" fill="#141824"/><rect x="2" y="8" width="8" height="1" fill="#6e3f19"/><rect x="9" y="3" width="6" height="10" fill="#141824"/><rect x="10" y="4" width="4" height="8" fill="#3b4d78"/><rect x="13" y="5" width="1" height="6" fill="#eef2ff"/></svg>',
+    parachute: '<svg class="skill-icon" viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="5" fill="#141824"/><rect x="3" y="3" width="10" height="3" fill="#e63946"/><rect x="6" y="3" width="4" height="3" fill="#ffffff"/><rect x="4" y="7" width="1" height="4" fill="#141824"/><rect x="11" y="7" width="1" height="4" fill="#141824"/><rect x="5" y="11" width="6" height="4" fill="#141824"/><rect x="6" y="12" width="4" height="2" fill="#2ec474"/></svg>',
+    firework:  '<svg class="skill-icon" viewBox="0 0 16 16"><rect x="4" y="5" width="8" height="9" fill="#141824"/><rect x="5" y="6" width="6" height="7" fill="#2d3345"/><rect x="6" y="7" width="2" height="2" fill="#9aa8cb"/><rect x="7" y="2" width="2" height="3" fill="#141824"/><rect x="9" y="1" width="3" height="2" fill="#ff9f1c"/><rect x="11" y="3" width="2" height="2" fill="#e63946"/></svg>'
+  };
+  return svgs[id] || '';
+}
+
 function drawHatch(ctx, x, y) {
   ctx.fillStyle = '#141824'; ctx.fillRect(x - 11, y - 6, 22, 9);
   ctx.fillStyle = '#6c3b1e'; ctx.fillRect(x - 10, y - 5, 20, 7);
@@ -120,4 +132,8 @@ export function renderScene(ctx, miniCtx, g) {
     drawExitCabin(ctx, currentLevel.exit.x, currentLevel.exit.y, tickCount);
   }
   for (const e of elves) drawElf(ctx, e);
+  for (const p of particles) {
+    ctx.fillStyle = p.color;
+    ctx.fillRect(p.x | 0, p.y | 0, p.size, p.size);
+  }
 }

@@ -1,5 +1,20 @@
 import { W, H, MAT_WATER } from './constants.js';
 
+export function spawnParticles(particles, x, y, count, colors, speedScale = 1.2) {
+  for (let i = 0; i < count; i++) {
+    const ang = Math.random() * Math.PI * 2;
+    const spd = (0.35 + Math.random() * 1.1) * speedScale;
+    particles.push({
+      x, y,
+      vx: Math.cos(ang) * spd,
+      vy: Math.sin(ang) * spd - 0.6,
+      life: 16 + ((Math.random() * 18) | 0),
+      color: colors[(Math.random() * colors.length) | 0],
+      sz: Math.random() > 0.65 ? 2 : 1
+    });
+  }
+}
+
 export function createElf(x, y) {
   return {
     x, y, dir: 1, action: 'fall',
@@ -30,6 +45,24 @@ export function stepElf(e, lvl, env) {
     e.state = 'saved';
     if (audio) audio.saved();
     onSaved();
+    return;
+  }
+  if (e.state === 'digging') {
+    e.workTick++;
+    if (e.workTick % 5 === 0) {
+      const res = terrain.carveRect((e.x | 0) - 4, (e.y | 0) + 1, 9, 2, 0);
+      if (res.hitSteel) {
+        e.state = 'walking';
+        if (audio) audio.bonk();
+        spawnParticles(particles, e.x, e.y + 1, 5, ['#9eb4d8', '#ffffff'], 0.9);
+      } else if (res.carved > 0) {
+        e.y += 1.5;
+        if (audio) audio.dig();
+        spawnParticles(particles, e.x, e.y + 1, 3, ['#ffffff', '#c8e4ff', '#744b3c'], 0.8);
+      } else {
+        e.state = 'walking';
+      }
+    }
     return;
   }
   const groundBelow = terrain.isSolid(e.x, e.y + 1);
@@ -80,3 +113,31 @@ export function findElfAt(elves, px, py) {
   return best;
 }
 
+export function assignSkillToElf(e, selectedSkill, skillCounts, particles, showToast) {
+  if (!e || !e.alive) return false;
+  const sk = selectedSkill;
+  if ((skillCounts[sk] || 0) <= 0) { showToast('NO ' + sk.toUpperCase() + ' LEFT!'); return false; }
+  if (sk === 'parachute') {
+    if (e.hasChute) return false;
+    e.hasChute = true;
+  } else if (sk === 'firework') {
+    if (e.fireworkTimer > 0) return false;
+    e.fireworkTimer = 75;
+  } else if (sk === 'blocker') {
+    if (e.action !== 'walk') return false;
+    e.action = 'blocker';
+  } else if (sk === 'builder') {
+    if (e.action === 'fall' || e.action === 'bounce' || e.action === 'blocker' || e.action === 'builder') return false;
+    e.action = 'builder'; e.buildCount = 0; e.timer = 0;
+  } else if (sk === 'digger') {
+    if (e.action === 'fall' || e.action === 'bounce' || e.action === 'blocker' || e.action === 'digger') return false;
+    e.action = 'digger'; e.timer = 0;
+  } else if (sk === 'basher') {
+    if (e.action === 'fall' || e.action === 'bounce' || e.action === 'blocker' || e.action === 'basher') return false;
+    e.action = 'basher'; e.timer = 0;
+  }
+  skillCounts[sk]--;
+  audio.sfxAssign();
+  spawnParticles(particles, e.x, e.y - 5, 6, ['#ffd166', '#ffffff'], 0.8);
+  return true;
+}

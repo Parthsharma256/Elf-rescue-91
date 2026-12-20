@@ -97,6 +97,20 @@ export class Terrain {
       }
     }
   }
+  carveRect(x0, y0, w, h) {
+    let carved = 0, hitSteel = false;
+    for (let y = y0; y < y0 + h; y++) {
+      for (let x = x0; x < x0 + w; x++) {
+        const m = this.get(x, y);
+        if (m === MAT_STEEL) { hitSteel = true; }
+        else if (m === MAT_SNOW || m === MAT_BRIDGE) {
+          this.setPixel(x, y, MAT_AIR, 0, 0, 0, 0);
+          carved++;
+        }
+      }
+    }
+    return { carved, hitSteel };
+  }
   flush() {
     if (this.dirty) {
       this.ctx.putImageData(this.img, 0, 0);

@@ -271,9 +271,88 @@ canvas#game {
 
 .led-cell.timer .led-val { color: var(--led-gold); }
 
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(52px, 72px);
+    gap: 6px;
+    flex: 0 1 auto;
+    align-content: center;
+    min-height: 0;
+  }
+
+.skill-btn {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 3px 2px;
+    background: var(--key-face);
+    color: var(--ink-dark);
+    border-top: 3px solid var(--key-hi);
+    border-left: 3px solid var(--key-hi);
+    border-right: 3px solid var(--key-lo);
+    border-bottom: 3px solid var(--key-lo);
+    box-shadow: 0 0 0 1px #0d1018;
+    cursor: pointer;
+    font-family: 'Silkscreen', monospace;
+    min-height: 0;
+  }
+
+.skill-btn:hover:not(:disabled) { background: #b0bddc; }
+
+.skill-btn:active:not(:disabled) {
+    border-top-color: var(--key-lo);
+    border-left-color: var(--key-lo);
+    border-right-color: var(--key-hi);
+    border-bottom-color: var(--key-hi);
+    transform: translateY(1px);
+  }
+
+.skill-btn:disabled {
+    background: #41485c;
+    border-top-color: #555e75;
+    border-left-color: #555e75;
+    border-right-color: #262b38;
+    border-bottom-color: #262b38;
+    color: #7d869e;
+    cursor: not-allowed;
+  }
+
+.skill-btn:disabled .skill-icon { opacity: 0.35; filter: grayscale(1); }
+
 @keyframes tutBlink {
     0%   { box-shadow: 0 0 0 2px #ffd166; }
     100% { box-shadow: 0 0 0 2px #ff3b3b; }
+  }
+
+.skill-key {
+    position: absolute;
+    top: 2px;
+    left: 4px;
+    font-size: 8px;
+    font-weight: 700;
+    color: #36415e;
+  }
+
+.skill-btn:disabled .skill-key { color: #677087; }
+
+.skill-icon {
+    width: 26px;
+    height: 26px;
+    display: block;
+    image-rendering: pixelated;
+    shape-rendering: crispEdges;
+    margin-top: 3px;
+  }
+
+.skill-name {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1;
   }
 
 @keyframes startPulse {

@@ -7,6 +7,15 @@ export const MAT_STEEL    = 2;
 export const MAT_BRIDGE   = 3;
 export const MAT_WATER    = 4;
 
+export const SKILLS = [
+  { id: 'blocker',   name: 'BLOCK', key: '1' },
+  { id: 'builder',   name: 'BUILD', key: '2' },
+  { id: 'digger',    name: 'DIG',   key: '3' },
+  { id: 'basher',    name: 'BASH',  key: '4' },
+  { id: 'parachute', name: 'CHUTE', key: '5' },
+  { id: 'firework',  name: 'BOOM',  key: '6' }
+];
+
 export function formatTime(sec) {
   const s = Math.max(0, Math.ceil(sec));
   const m = (s / 60) | 0;

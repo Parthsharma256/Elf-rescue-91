@@ -21,7 +21,7 @@ const snowflakes = Array.from({ length: 48 }, (_, i) => ({
   vy: 0.14 + (i % 3) * 0.08, size: i % 5 === 0 ? 2 : 1
 }));
 
-let state = 'playing';
+let state = 'title';
 let currentLevelIdx = 0;
 let currentLevel = null;
 let elves = [];
@@ -168,6 +168,11 @@ document.getElementById('btnNuke').addEventListener('click', () => {
   for (const e of elves) { if (e.state !== 'dead' && e.state !== 'saved' && !e.bomberTimer) e.bomberTimer = 30; }
 });
 
+document.getElementById('btnStartPlay').addEventListener('click', () => {
+  document.getElementById('titleOverlay').classList.add('hidden');
+  startLevel(0);
+});
+
 window.addEventListener('keydown', ev => {
   const n = Number(ev.key);
   if (n >= 1 && n <= 6) {
@@ -180,6 +185,7 @@ window.addEventListener('keydown', ev => {
 });
 
 startLevel(0);
+state = 'title';
 
 function loop() {
   if (!paused) {

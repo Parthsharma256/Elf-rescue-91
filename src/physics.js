@@ -65,6 +65,45 @@ export function stepElf(e, lvl, env) {
     }
     return;
   }
+  if (e.state === 'building') {
+    e.workTick++;
+    if (e.workTick % 12 === 0) {
+      const bx = e.dir > 0 ? (e.x | 0) + 1 : (e.x | 0) - 6;
+      const by = (e.y | 0);
+      terrain.placeBrick(bx, by, 6, 2, e.bricksLeft);
+      if (audio) audio.build();
+      spawnParticles(particles, bx + 3, by, 3, ['#ff4757', '#ffffff'], 0.6);
+      e.x += e.dir * 3;
+      e.y -= 1.2;
+      e.bricksLeft--;
+      if (terrain.isSolid(e.x + e.dir * 2, e.y - 6) || e.bricksLeft <= 0) {
+        if (terrain.isSolid(e.x + e.dir * 2, e.y - 6)) e.dir *= -1;
+        e.state = 'walking';
+      }
+    }
+    return;
+  }
+  if (e.state === 'bashing') {
+    e.workTick++;
+    if (e.workTick % 4 === 0) {
+      const bx = e.dir > 0 ? (e.x | 0) + 1 : (e.x | 0) - 5;
+      const res = terrain.carveRect(bx, (e.y | 0) - 9, 4, 10, e.dir);
+      if (res.hitSteel) {
+        e.state = 'walking';
+        e.dir *= -1;
+        if (audio) audio.bonk();
+        spawnParticles(particles, bx + 2, e.y - 4, 5, ['#9eb4d8', '#ffd166'], 1.0);
+      } else if (res.carved > 0) {
+        e.x += e.dir * 1.4;
+        if (audio) audio.bash();
+        spawnParticles(particles, bx + 2, e.y - 4, 3, ['#e8f4ff', '#805344'], 0.9);
+      } else {
+        e.x += e.dir * 1.4;
+        if (e.workTick > 12) e.state = 'walking';
+      }
+    }
+    return;
+  }
   const groundBelow = terrain.isSolid(e.x, e.y + 1);
   if (!groundBelow) {
     e.state = 'falling';

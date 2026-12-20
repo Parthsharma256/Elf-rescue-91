@@ -111,6 +111,22 @@ export class Terrain {
     }
     return { carved, hitSteel };
   }
+  placeBrick(x0, y0, w, h, stripeFlip) {
+    for (let y = y0; y < y0 + h; y++) {
+      for (let x = x0; x < x0 + w; x++) {
+        if (!this.inBounds(x, y)) continue;
+        if (this.get(x, y) === MAT_STEEL) continue;
+        const isRed = (((x - x0) >> 1) + stripeFlip) % 2 === 0;
+        if (y === y0 + h - 1) {
+          if (isRed) this.setPixel(x, y, MAT_BRIDGE, 162, 24, 38);
+          else this.setPixel(x, y, MAT_BRIDGE, 186, 200, 224);
+        } else {
+          if (isRed) this.setPixel(x, y, MAT_BRIDGE, 236, 46, 62);
+          else this.setPixel(x, y, MAT_BRIDGE, 250, 252, 255);
+        }
+      }
+    }
+  }
   flush() {
     if (this.dirty) {
       this.ctx.putImageData(this.img, 0, 0);

@@ -152,6 +152,14 @@ canvas.addEventListener('pointerdown', ev => {
   }
 });
 
+window.addEventListener('keydown', ev => {
+  const n = Number(ev.key);
+  if (n >= 1 && n <= 6) {
+    selectedSkill = SKILLS[n - 1].id;
+    renderToolbar();
+  }
+});
+
 startLevel(0);
 
 function loop() {

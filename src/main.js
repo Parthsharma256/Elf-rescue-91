@@ -1,27 +1,78 @@
 import { W, H } from './constants.js';
 import { Terrain, createPackBackdrops } from './terrain.js';
+import { LEVELS } from './levels.js';
 import { renderScene } from './renderer.js';
 
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
 const stageWrap = document.getElementById('stageWrap');
 ctx.imageSmoothingEnabled = false;
+const miniCtx = null;
 
 const terrain = new Terrain();
 const packBackdrops = createPackBackdrops();
-terrain.fillSnowRect(30, 128, 260, 26, true);
-terrain.fillSteelRect(30, 154, 260, 16);
-
-const stars = Array.from({ length: 40 }, (_, i) => ({
+const stars = Array.from({ length: 44 }, (_, i) => ({
   x: (i * 53 + 17) % W, y: (i * 29 + 7) % 86,
   bright: i % 4 === 0, phase: i * 0.7
 }));
-const snowflakes = Array.from({ length: 42 }, (_, i) => ({
+const snowflakes = Array.from({ length: 48 }, (_, i) => ({
   x: (i * 37) % W, y: (i * 23) % H,
   vy: 0.14 + (i % 3) * 0.08, size: i % 5 === 0 ? 2 : 1
 }));
 
+let state = 'playing';
+let currentLevelIdx = 0;
+let currentLevel = null;
+let elves = [];
+let particles = [];
+let skillCounts = {};
+let selectedSkill = 'digger';
+let hoveredElf = null;
+let spawnedCount = 0;
+let savedCount = 0;
+let lostCount = 0;
+let spawnTimer = 0;
+let timeRemaining = 120;
 let tickCount = 0;
+let speedMul = 1;
+let paused = false;
+let releaseRate = 50;
+let progress = {};
+let activePackTab = 0;
+function showToast() {}
+
+function startLevel(idx, customObj = null) {
+  currentLevelIdx = idx;
+  currentLevel = customObj || LEVELS[idx] || LEVELS[0];
+  terrain.clear();
+  currentLevel.build(terrain);
+  elves = [];
+  particles = [];
+  skillCounts = { ...currentLevel.skills };
+  spawnedCount = 0;
+  savedCount = 0;
+  lostCount = 0;
+  spawnTimer = 25;
+  timeRemaining = currentLevel.timeLimit;
+  releaseRate = currentLevel.releaseRate || 50;
+  paused = false;
+  speedMul = 1;
+  state = 'playing';
+  document.getElementById('hudLevelNum').textContent = currentLevel.code;
+  document.getElementById('hudLevelName').textContent = currentLevel.name;
+}
+
+function simStep() {
+  tickCount++;
+  const packCfg = { snowSpeed: 1.0, wind: -0.14 };
+  for (const f of snowflakes) {
+    f.y += f.vy * packCfg.snowSpeed;
+    f.x += packCfg.wind;
+    if (f.y > H) { f.y = -2; f.x = Math.random() * W; }
+    if (f.x < 0) f.x += W;
+  }
+}
+
 function resizeCanvas() {
   const r = stageWrap.getBoundingClientRect();
   const s = Math.min(r.width / W, r.height / H);
@@ -31,15 +82,20 @@ function resizeCanvas() {
 window.addEventListener('resize', resizeCanvas);
 resizeCanvas();
 
+function getCanvasCoords(ev) {
+  const r = canvas.getBoundingClientRect();
+  const cx = ev.touches ? ev.touches[0].clientX : ev.clientX;
+  const cy = ev.touches ? ev.touches[0].clientY : ev.clientY;
+  return { x: ((cx - r.left) / r.width) * W, y: ((cy - r.top) / r.height) * H };
+}
+
+startLevel(0);
+
 function loop() {
-  tickCount++;
-  for (const f of snowflakes) {
-    f.y += f.vy;
-    f.x -= 0.14;
-    if (f.y > H) { f.y = -2; f.x = Math.random() * W; }
-    if (f.x < 0) f.x += W;
+  if (!paused) {
+    for (let i = 0; i < speedMul; i++) simStep();
   }
-  renderScene(ctx, null, { packBackdrops, terrain, stars, snowflakes, tickCount, currentLevel: null, elves: [], particles: [] });
+  renderScene(ctx, miniCtx, { packBackdrops, terrain, stars, snowflakes, tickCount, currentLevel, elves, particles, hoveredElf, selectedSkill, state, skillCounts });
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);

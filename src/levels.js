@@ -14,5 +14,59 @@ export const LEVELS = [
       t.fillSnowRect(26, 142, 268, 38, false);
       t.fillSteelRect(26, 166, 268, 14);
     }
+  },
+  {
+    id: 1, pack: 0, code: 'FLURRY 2', name: 'CANDY CANE GAP',
+    hint: 'BUILD ACROSS THE MOAT, THEN USE CHUTE ON THE DROP!',
+    tutorial: false, total: 12, need: 8, time: 150, rate: 48,
+    spawn: { x: 52, y: 42 }, exit: { x: 270, y: 148 },
+    water: { y: 162, w: 206 }, conveyors: [], trampolines: [],
+    skills: { blocker: 2, builder: 6, digger: 2, basher: 2, parachute: 12, firework: 2 },
+    buildTerrain(t) {
+      t.fillSnowRect(20, 76, 98, 22, true);
+      t.fillSnowRect(20, 40, 12, 42, false);
+      t.fillSnowRect(146, 68, 84, 22, true);
+      t.fillSnowRect(206, 148, 102, 32, false);
+      t.fillWaterRect(0, 162, 206, 18);
+      t.fillSteelRect(206, 168, 102, 12);
+    }
+  },
+  {
+    id: 2, pack: 0, code: 'FLURRY 3', name: "BLOCKER'S WALL",
+    hint: 'BLOCK THE CROWD WHILE ONE ELF BASHES THE WALL!',
+    tutorial: false, total: 14, need: 10, time: 165, rate: 52,
+    spawn: { x: 64, y: 38 }, exit: { x: 274, y: 142 },
+    water: { y: 164, w: 236 }, conveyors: [], trampolines: [],
+    skills: { blocker: 4, builder: 4, digger: 2, basher: 4, parachute: 4, firework: 3 },
+    buildTerrain(t) {
+      t.fillSnowRect(38, 86, 148, 18, true);
+      t.fillSnowRect(140, 50, 28, 38, false);
+      t.fillSteelRect(136, 40, 36, 10);
+      t.fillSnowRect(178, 106, 48, 14, true);
+      t.fillSnowRect(236, 142, 72, 38, false);
+      t.fillWaterRect(0, 164, 236, 16);
+      t.fillSteelRect(236, 168, 72, 12);
+    }
+  },
+  {
+    id: 3, pack: 0, code: 'FLURRY 4', name: 'NORTH POLE VAULT',
+    hint: 'DIG THE SNOW SHAFT, BASH THE WALL, BRIDGE THE MOAT!',
+    tutorial: false, total: 16, need: 11, time: 180, rate: 54,
+    spawn: { x: 58, y: 28 }, exit: { x: 270, y: 148 },
+    water: { y: 164, w: 222 }, conveyors: [], trampolines: [],
+    skills: { blocker: 4, builder: 5, digger: 4, basher: 4, parachute: 6, firework: 4 },
+    buildTerrain(t) {
+      t.fillSteelRect(26, 62, 80, 12);
+      t.fillSnowRect(106, 62, 60, 14, true);
+      t.fillSteelRect(26, 28, 10, 36);
+      t.fillSteelRect(166, 28, 10, 48);
+      t.fillSnowRect(46, 112, 146, 16, true);
+      t.fillSteelRect(46, 80, 10, 34);
+      t.fillSnowRect(144, 84, 26, 30, false);
+      t.fillSteelRect(140, 74, 34, 10);
+      t.fillSnowRect(222, 148, 86, 32, false);
+      t.fillWaterRect(0, 164, 222, 16);
+      t.fillSteelRect(222, 168, 86, 12);
+    }
   }
 ];

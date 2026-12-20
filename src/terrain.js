@@ -97,6 +97,17 @@ export class Terrain {
       }
     }
   }
+  fillWaterRect(x0, y0, w, h) {
+    for (let y = y0; y < y0 + h; y++) {
+      for (let x = x0; x < x0 + w; x++) {
+        if (!this.inBounds(x, y)) continue;
+        this.mat[y * W + x] = MAT_WATER;
+        const o = (y * W + x) * 4;
+        this.img.data[o + 3] = 0;
+        this.dirty = true;
+      }
+    }
+  }
   carveRect(x0, y0, w, h) {
     let carved = 0, hitSteel = false;
     for (let y = y0; y < y0 + h; y++) {

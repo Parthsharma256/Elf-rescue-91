@@ -1,4 +1,4 @@
-import { W, H } from './constants.js';
+import { W, H, MAT_WATER } from './constants.js';
 
 export function makeSkillSvg(id) {
   const svgs = {
@@ -56,6 +56,28 @@ function drawExitCabin(ctx, x, y, tickCount) {
   for (let i = -11; i <= 11; i += 5) {
     ctx.fillStyle = lights[(((i + 11) / 5) + (tickCount >> 3)) % lights.length | 0];
     ctx.fillRect(cx + i, cy - 13, 2, 1);
+  }
+}
+
+function drawWater(ctx, terrain, tickCount) {
+  for (let y = 136; y < H; y += 2) {
+    let runStart = -1;
+    for (let x = 0; x <= W; x++) {
+      const isW = x < W && terrain.mat[y * W + x] === MAT_WATER;
+      if (isW && runStart < 0) runStart = x;
+      else if (!isW && runStart >= 0) {
+        ctx.fillStyle = (y < 166) ? '#1f6fb2' : '#0e3c73';
+        ctx.fillRect(runStart, y, x - runStart, 2);
+        if (y === 162 || y === 164) {
+          ctx.fillStyle = '#9ad4f5';
+          for (let wx = runStart; wx < x - 4; wx += 10) {
+            const off = ((tickCount >> 2) + wx) % 10;
+            ctx.fillRect(wx + (off >> 1), y, 4, 1);
+          }
+        }
+        runStart = -1;
+      }
+    }
   }
 }
 
@@ -127,6 +149,7 @@ export function renderScene(ctx, miniCtx, g) {
   }
   terrain.flush();
   ctx.drawImage(terrain.canvas, 0, 0);
+  drawWater(ctx, terrain, tickCount);
   if (currentLevel) {
     drawHatch(ctx, currentLevel.hatch.x, currentLevel.hatch.y);
     drawExitCabin(ctx, currentLevel.exit.x, currentLevel.exit.y, tickCount);

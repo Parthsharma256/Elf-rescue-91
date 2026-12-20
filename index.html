@@ -19,8 +19,9 @@
     <span class="screw bl"></span>
     <span class="screw br"></span>
 
-    <main class="stage-wrap" id="stageWrap">
+    <main class="stage-wrap crt-on" id="stageWrap">
       <canvas id="game" width="320" height="180"></canvas>
+      <div class="crt-overlay"></div>
       <div id="toast"></div>
 
       <!-- FRAMELESS ARCADE TITLE OVERLAY -->
@@ -29,9 +30,21 @@
         <div class="arcade-hero">
           <div class="arcade-actions">
             <button class="arcade-btn-play" id="btnStartPlay">PRESS START</button>
+            <button class="arcade-btn-sub" id="btnTitleLevels">STAGES</button>
           </div>
         </div>
         <div class="arcade-foot">1991 NORTH POLE WORKS</div>
+      </div>
+
+      <!-- STAGE SELECT OVERLAY -->
+      <div class="overlay hidden" id="levelOverlay">
+        <div class="modal">
+          <h2 class="title-logo">SELECT STAGE</h2>
+          <div class="level-grid" id="levelGrid"></div>
+          <div class="btn-row">
+            <button class="btn-secondary" id="btnCloseLevels">CLOSE</button>
+          </div>
+        </div>
       </div>
 
       <!-- RESULT OVERLAY -->
@@ -48,6 +61,7 @@
           <div class="btn-row">
             <button class="btn-primary" id="btnNextLvl">NEXT STAGE</button>
             <button class="btn-secondary" id="btnRetryLvl">RETRY</button>
+            <button class="btn-secondary" id="btnResLevels">STAGES</button>
           </div>
         </div>
       </div>
@@ -57,6 +71,10 @@
       <div class="chassis-stage">
         <span class="badge-lvl" id="hudLevelNum">FLURRY 1</span>
         <span class="lvl-name" id="hudLevelName">JUST DIG!</span>
+      </div>
+      <div class="chassis-util">
+        <button class="mini-btn" id="btnLevels" title="Select Stage">STAGES</button>
+        <button class="mini-btn active" id="btnCrt" title="Toggle CRT Scanlines">CRT</button>
       </div>
     </div>
   </section>

@@ -143,6 +143,25 @@ canvas#game {
     max-height: 100%;
   }
 
+.crt-overlay {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0) 0px,
+        rgba(0, 0, 0, 0) 2px,
+        rgba(0, 0, 0, 0.24) 2px,
+        rgba(0, 0, 0, 0.24) 4px
+      );
+    opacity: 0;
+    transition: opacity 0.12s steps(2);
+    z-index: 4;
+  }
+
+.stage-wrap.crt-on .crt-overlay { opacity: 1; }
+
 .chassis-strip {
     display: flex;
     align-items: center;
@@ -183,6 +202,50 @@ canvas#game {
     overflow: hidden;
     text-overflow: ellipsis;
   }
+
+.chassis-util {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+.mini-btn {
+    background: var(--key-face);
+    color: var(--ink-dark);
+    border-top: 2px solid var(--key-hi);
+    border-left: 2px solid var(--key-hi);
+    border-right: 2px solid var(--key-lo);
+    border-bottom: 2px solid var(--key-lo);
+    padding: 3px 6px;
+    font-family: 'Silkscreen', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+.mini-btn:hover { background: #b1bddb; }
+
+.mini-btn:active {
+    border-top-color: var(--key-lo);
+    border-left-color: var(--key-lo);
+    border-right-color: var(--key-hi);
+    border-bottom-color: var(--key-hi);
+    transform: translateY(1px);
+  }
+
+.mini-btn.active {
+    background: var(--key-active);
+    border-top-color: var(--key-active-hi);
+    border-left-color: var(--key-active-hi);
+    border-right-color: var(--key-active-lo);
+    border-bottom-color: var(--key-active-lo);
+    color: var(--ink-dark);
+  }
+
+.mini-btn.hidden { display: none; }
 
 #toast {
     position: absolute;
@@ -540,6 +603,22 @@ canvas#game {
 
 .arcade-btn-play:active { transform: translateY(2px); box-shadow: 2px 2px 0 #090c16; }
 
+.arcade-btn-sub {
+    background: var(--key-face);
+    color: var(--ink-dark);
+    border-top: 3px solid var(--key-hi);
+    border-left: 3px solid var(--key-hi);
+    border-right: 3px solid var(--key-lo);
+    border-bottom: 3px solid var(--key-lo);
+    box-shadow: 4px 4px 0 #090c16;
+    padding: 10px 12px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+    cursor: pointer;
+  }
+
+.arcade-btn-sub:hover { background: #b4c0df; }
+
 .arcade-foot {
     width: 100%;
     text-align: center;
@@ -574,6 +653,29 @@ canvas#game {
     text-shadow: 2px 2px 0 #090608;
     margin: 0 0 8px;
   }
+
+.level-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    margin: 0 0 10px;
+    text-align: left;
+  }
+
+.lvl-card {
+    background: var(--led-bg);
+    border-top: 2px solid var(--bezel-lo);
+    border-left: 2px solid var(--bezel-lo);
+    border-right: 2px solid var(--bezel-hi);
+    border-bottom: 2px solid var(--bezel-hi);
+    padding: 6px 8px;
+    cursor: pointer;
+    color: var(--ink-light);
+    font-family: 'Silkscreen', monospace;
+    text-align: left;
+  }
+
+.lvl-card:hover { background: #23180f; border-color: var(--led-gold); }
 
 .stars-big {
     font-family: 'Press Start 2P', monospace;

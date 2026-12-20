@@ -89,6 +89,23 @@ function updateControlButtons() {
   document.getElementById('speedTxt').textContent = speedMul + 'X';
 }
 
+function renderLevelGrid() {
+  const grid = document.getElementById('levelGrid');
+  grid.innerHTML = '';
+  const list = LEVELS;
+  list.forEach(lvl => {
+    const starsGot = progress[lvl.id] || 0;
+    const card = document.createElement('div');
+    card.className = 'lvl-card' + (lvl.id === currentLevelIdx ? ' current' : '');
+    card.innerHTML = `<div class="lvl-code">${lvl.code}</div><div class="lvl-title">${lvl.name}</div><div class="lvl-stars">${'★'.repeat(starsGot)}${'☆'.repeat(3 - starsGot)}</div>`;
+    card.addEventListener('click', () => {
+      document.getElementById('levelOverlay').classList.add('hidden');
+      startLevel(lvl.id);
+    });
+    grid.appendChild(card);
+  });
+}
+
 function finishLevel() {
   state = 'result';
   const won = savedCount >= currentLevel.required;
@@ -213,6 +230,15 @@ document.getElementById('btnStartPlay').addEventListener('click', () => {
 
 document.getElementById('btnNextLvl').addEventListener('click', () => startLevel((currentLevelIdx + 1) % LEVELS.length));
 document.getElementById('btnRetryLvl').addEventListener('click', () => startLevel(currentLevelIdx));
+
+document.getElementById('btnLevels').addEventListener('click', () => { renderLevelGrid(); document.getElementById('levelOverlay').classList.remove('hidden'); });
+document.getElementById('btnTitleLevels').addEventListener('click', () => { document.getElementById('titleOverlay').classList.add('hidden'); renderLevelGrid(); document.getElementById('levelOverlay').classList.remove('hidden'); });
+document.getElementById('btnResLevels').addEventListener('click', () => { document.getElementById('resultOverlay').classList.add('hidden'); renderLevelGrid(); document.getElementById('levelOverlay').classList.remove('hidden'); });
+document.getElementById('btnCloseLevels').addEventListener('click', () => document.getElementById('levelOverlay').classList.add('hidden'));
+document.getElementById('btnCrt').addEventListener('click', ev => {
+  const on = stageWrap.classList.toggle('crt-on');
+  ev.currentTarget.classList.toggle('active', on);
+});
 
 window.addEventListener('keydown', ev => {
   const n = Number(ev.key);

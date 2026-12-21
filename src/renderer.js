@@ -133,6 +133,21 @@ function drawElf(ctx, e) {
   }
 }
 
+function drawHoverPreview(ctx, e, selectedSkill) {
+  const hx = e.x | 0, hy = e.y | 0;
+  ctx.fillStyle = 'rgba(255, 209, 102, 0.75)';
+  if (selectedSkill === 'builder') {
+    for (let i = 0; i < 6; i++) ctx.fillRect(hx + e.dir * (i * 4), hy - 2 - i * 2, 4, 1);
+  } else if (selectedSkill === 'digger') {
+    for (let dy = 2; dy <= 16; dy += 3) ctx.fillRect(hx - 4, hy + dy, 9, 1);
+  } else if (selectedSkill === 'basher') {
+    for (let dx = 3; dx <= 16; dx += 3) ctx.fillRect(hx + e.dir * dx, hy - 8, 1, 8);
+  } else if (selectedSkill === 'firework') {
+    ctx.fillRect(hx - 12, hy - 3, 2, 1); ctx.fillRect(hx + 10, hy - 3, 2, 1);
+    ctx.fillRect(hx, hy - 15, 1, 2); ctx.fillRect(hx, hy + 8, 1, 2);
+  }
+}
+
 function drawTutorialOverlay(ctx, lvl, state, skillCounts, elves, tickCount) {
   if (!lvl.tutorial || state !== 'playing') return;
   if (skillCounts.digger < lvl.skills.digger) return;
@@ -207,6 +222,7 @@ export function renderScene(ctx, miniCtx, g) {
     ctx.fillRect(hx, hy + 11, 3, 1); ctx.fillRect(hx, hy + 9, 1, 3);
     ctx.fillRect(hx + 9, hy + 11, 3, 1); ctx.fillRect(hx + 11, hy + 9, 1, 3);
   }
+  if (hoveredElf) drawHoverPreview(ctx, hoveredElf, selectedSkill);
   for (const p of particles) {
     ctx.fillStyle = p.color;
     ctx.fillRect(p.x | 0, p.y | 0, p.size, p.size);

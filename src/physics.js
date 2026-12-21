@@ -1,5 +1,5 @@
 import { W, H, MAT_WATER } from './constants.js';
-const audio = null;
+import { audio } from './audio.js';
 
 export function spawnParticles(particles, x, y, count, colors, speedScale = 1.2) {
   for (let i = 0; i < count; i++) {
@@ -37,7 +37,7 @@ export function stepElf(e, lvl, env) {
     if (e.fireworkTimer === 0) {
       terrain.carveCircle(e.x | 0, (e.y - 3) | 0, 13);
       spawnParticles(particles, e.x, e.y - 4, 26, ['#e63946', '#ffd166', '#52e585', '#ffffff'], 1.9);
-      audio && audio.sfxBlast();
+      audio.sfxBlast();
       onBlast();
       e.alive = false;
       onLost();
@@ -52,7 +52,7 @@ export function stepElf(e, lvl, env) {
       e.alive = false;
       e.rescued = true;
       onSave();
-      audio && audio.sfxSave();
+      audio.sfxSave();
       spawnParticles(particles, lvl.exit.x, lvl.exit.y - 8, 12, ['#ffd166', '#52e585', '#ffffff'], 1.2);
       return;
     }
@@ -61,7 +61,7 @@ export function stepElf(e, lvl, env) {
   if (e.y >= H - 2 || e.x < 2 || e.x > W - 2 || terrain.get(e.x, e.y) === MAT_WATER) {
     e.alive = false;
     onLost();
-    audio && audio.sfxSplat();
+    audio.sfxSplat();
     spawnParticles(particles, e.x, Math.min(H - 4, e.y), 9, ['#a8dadc', '#ffffff', '#4cc9f0'], 1.0);
     return;
   }
@@ -99,7 +99,7 @@ export function stepElf(e, lvl, env) {
           e.action = 'bounce';
           e.vy = -Math.sqrt(tr.power * 0.24);
           e.fallDist = 0;
-          audio && audio.sfxBounce();
+          audio.sfxBounce();
           spawnParticles(particles, tr.x, tr.y - 2, 8, ['#ffd166', '#e63946', '#ffffff'], 1.1);
           return;
         }
@@ -108,7 +108,7 @@ export function stepElf(e, lvl, env) {
         if (e.fallDist > 42 && !e.hasChute) {
           e.alive = false;
           onLost();
-          audio && audio.sfxSplat();
+          audio.sfxSplat();
           spawnParticles(particles, e.x, e.y - 2, 10, ['#e63946', '#ffffff'], 1.0);
           return;
         }
@@ -127,13 +127,13 @@ export function stepElf(e, lvl, env) {
     if (e.timer % 5 === 0) {
       const res = terrain.carveRect((e.x - 4) | 0, e.y | 0, 9, 2, 0);
       if (res.hitSteel) {
-        audio && audio.sfxSteel();
+        audio.sfxSteel();
         spawnParticles(particles, e.x, e.y, 5, ['#ffd166', '#ffffff'], 0.8);
         e.action = 'walk';
         return;
       }
       if (res.carved > 0) {
-        audio && audio.sfxDig();
+        audio.sfxDig();
         spawnParticles(particles, e.x, e.y, 3, ['#f1faee', '#a8dadc', '#8a5a3f'], 0.7);
         e.y += 2;
       } else {
@@ -150,14 +150,14 @@ export function stepElf(e, lvl, env) {
       const bx = e.dir > 0 ? (e.x + 2) | 0 : (e.x - 6) | 0;
       const res = terrain.carveRect(bx, (e.y - 9) | 0, 5, 10, e.dir);
       if (res.hitSteel) {
-        audio && audio.sfxSteel();
+        audio.sfxSteel();
         spawnParticles(particles, e.x + e.dir * 3, e.y - 5, 6, ['#ffd166', '#ffffff'], 0.9);
         e.dir *= -1;
         e.action = 'walk';
         return;
       }
       if (res.carved > 0) {
-        audio && audio.sfxDig();
+        audio.sfxDig();
         spawnParticles(particles, e.x + e.dir * 4, e.y - 4, 3, ['#f1faee', '#8a5a3f'], 0.7);
         e.x += e.dir * 2;
         if (!terrain.isSolid(e.x, e.y + 1)) { e.action = 'fall'; e.fallDist = 0; }
@@ -183,8 +183,8 @@ export function stepElf(e, lvl, env) {
       e.buildCount++;
       e.x += e.dir * 3;
       e.y -= 2;
-      if (e.buildCount >= 10) audio && audio.sfxWarn();
-      else audio && audio.sfxBuild();
+      if (e.buildCount >= 10) audio.sfxWarn();
+      else audio.sfxBuild();
       spawnParticles(particles, e.x, e.y, 2, ['#e63946', '#ffffff'], 0.5);
     }
     return;
@@ -197,7 +197,7 @@ export function stepElf(e, lvl, env) {
         e.action = 'bounce';
         e.vy = -Math.sqrt(tr.power * 0.24);
         e.fallDist = 0;
-        audio && audio.sfxBounce();
+        audio.sfxBounce();
         spawnParticles(particles, tr.x, tr.y - 2, 8, ['#ffd166', '#e63946', '#ffffff'], 1.1);
         return;
       }
@@ -286,7 +286,7 @@ export function assignSkillToElf(e, selectedSkill, skillCounts, particles, showT
     e.action = 'basher'; e.timer = 0;
   }
   skillCounts[sk]--;
-  audio && audio.sfxAssign();
+  audio.sfxAssign();
   spawnParticles(particles, e.x, e.y - 5, 6, ['#ffd166', '#ffffff'], 0.8);
   return true;
 }

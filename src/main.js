@@ -3,6 +3,7 @@ import { Terrain, createPackBackdrops } from './terrain.js';
 import { LEVELS } from './levels.js';
 import { renderScene, makeSkillSvg } from './renderer.js';
 import { createElf, stepElf, findElfAt, spawnParticles, assignSkillToElf } from './physics.js';
+import { audio } from './audio.js';
 
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
@@ -173,7 +174,7 @@ function simStep() {
       }
     }
     const env = {
-      terrain, elves, particles, audio: null,
+      terrain, elves, particles, audio: audio,
       onSaved: () => { savedCount++; },
       onLost: () => { lostCount++; }
     };
@@ -212,6 +213,7 @@ canvas.addEventListener('pointerdown', ev => {
   if (state !== 'playing') return;
   const target = findElfAt(elves, pt.x, pt.y);
   if (target && assignSkillToElf(target, selectedSkill, skillCounts, particles, showToast)) {
+    audio.click();
     renderToolbar();
   }
 });
@@ -225,6 +227,7 @@ document.getElementById('btnNuke').addEventListener('click', () => {
 
 document.getElementById('btnStartPlay').addEventListener('click', () => {
   document.getElementById('titleOverlay').classList.add('hidden');
+  audio.unlock(); audio.startBgm();
   startLevel(0);
 });
 
@@ -238,6 +241,12 @@ document.getElementById('btnCloseLevels').addEventListener('click', () => docume
 document.getElementById('btnCrt').addEventListener('click', ev => {
   const on = stageWrap.classList.toggle('crt-on');
   ev.currentTarget.classList.toggle('active', on);
+});
+
+document.getElementById('btnAudio').addEventListener('click', ev => {
+  const enabled = audio.toggle();
+  ev.currentTarget.textContent = enabled ? 'SFX:ON' : 'SFX:OFF';
+  ev.currentTarget.classList.toggle('active', enabled);
 });
 
 window.addEventListener('keydown', ev => {

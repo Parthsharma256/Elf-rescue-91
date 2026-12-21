@@ -1,4 +1,4 @@
-import { W, H, formatTime, SKILLS, STORAGE_KEY } from './constants.js';
+import { W, H, formatTime, SKILLS, STORAGE_KEY, rateToTicks } from './constants.js';
 import { Terrain, createPackBackdrops } from './terrain.js';
 import { LEVELS } from './levels.js';
 import { renderScene, makeSkillSvg } from './renderer.js';
@@ -65,6 +65,7 @@ function updateHud() {
   document.getElementById('hudOut').textContent = spawnedCount + '/' + currentLevel.total;
   document.getElementById('hudSaved').textContent = savedCount + '/' + currentLevel.required;
   document.getElementById('hudTime').textContent = formatTime(timeRemaining);
+  document.getElementById('hudRate').textContent = releaseRate;
 }
 
 function renderToolbar() {
@@ -172,7 +173,7 @@ function simStep() {
       if (spawnTimer <= 0) {
         elves.push(createElf(currentLevel.hatch.x, currentLevel.hatch.y + 5));
         spawnedCount++;
-        spawnTimer = 55;
+        spawnTimer = rateToTicks(releaseRate);
       }
     }
     const env = {
@@ -257,6 +258,9 @@ document.getElementById('btnAudio').addEventListener('click', ev => {
   ev.currentTarget.classList.toggle('active', enabled);
 });
 
+document.getElementById('btnRateDown').addEventListener('click', () => { releaseRate = Math.max(10, releaseRate - 5); updateHud(); });
+document.getElementById('btnRateUp').addEventListener('click', () => { releaseRate = Math.min(99, releaseRate + 5); updateHud(); });
+
 window.addEventListener('keydown', ev => {
   const n = Number(ev.key);
   if (n >= 1 && n <= 6) {
@@ -266,6 +270,8 @@ window.addEventListener('keydown', ev => {
   if (ev.code === 'Space') { ev.preventDefault(); paused = !paused; updateControlButtons(); }
   if (ev.key === 'f' || ev.key === 'F') { speedMul = speedMul === 1 ? 2 : 1; updateControlButtons(); }
   if (ev.key === 'r' || ev.key === 'R') startLevel(currentLevelIdx);
+  if (ev.key === '-' || ev.key === '_') { releaseRate = Math.max(10, releaseRate - 5); updateHud(); }
+  if (ev.key === '=' || ev.key === '+') { releaseRate = Math.min(99, releaseRate + 5); updateHud(); }
 });
 
 startLevel(0);

@@ -18,6 +18,10 @@ export const SKILLS = [
 
 export const STORAGE_KEY = 'elf_rescue_91_v2';
 
+export function rateToTicks(r) {
+  return Math.max(14, Math.round(106 - r * 0.92));
+}
+
 export function formatTime(sec) {
   const s = Math.max(0, Math.ceil(sec));
   const m = (s / 60) | 0;

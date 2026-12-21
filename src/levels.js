@@ -68,5 +68,30 @@ export const LEVELS = [
       t.fillWaterRect(0, 164, 222, 16);
       t.fillSteelRect(222, 168, 86, 12);
     }
+  },
+
+  // ---------- PACK 2: BLIZZARD (One-Way Walls, Conveyors, Trampolines) ----------
+  {
+    id: 4, pack: 1, code: 'BLIZZARD 1', name: 'ONE-WAY WORKSHOP',
+    hint: 'ONE-WAY WALLS ONLY BASH IN THE ARROW DIRECTION!',
+    tutorial: false, total: 14, need: 10, time: 160, rate: 52,
+    spawn: { x: 54, y: 36 }, exit: { x: 276, y: 144 },
+    water: { y: 164, w: 210 }, conveyors: [], trampolines: [],
+    skills: { blocker: 3, builder: 4, digger: 3, basher: 5, parachute: 4, firework: 2 },
+    buildTerrain(t) {
+      t.fillSnowRect(22, 74, 152, 18, true);
+      t.fillSteelRect(22, 34, 10, 42);
+      // One-way right wall on upper deck
+      t.fillOneWayRect(114, 42, 24, 32, 1);
+      t.fillSteelRect(110, 32, 32, 10);
+      // Lower deck with one-way right gate
+      t.fillSnowRect(154, 110, 88, 16, true);
+      t.fillOneWayRect(194, 82, 22, 28, 1);
+      t.fillSteelRect(190, 72, 30, 10);
+      // Exit deck
+      t.fillSnowRect(210, 144, 98, 36, false);
+      t.fillWaterRect(0, 164, 210, 16);
+      t.fillSteelRect(210, 168, 98, 12);
+    }
   }
 ];

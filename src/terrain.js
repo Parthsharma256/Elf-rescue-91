@@ -1,4 +1,4 @@
-import { W, H, MAT_AIR, MAT_SNOW, MAT_STEEL, MAT_BRIDGE, MAT_WATER } from './constants.js';
+import { W, H, MAT_AIR, MAT_SNOW, MAT_STEEL, MAT_BRIDGE, MAT_WATER, MAT_ONEWAY_R, MAT_ONEWAY_L } from './constants.js';
 
 export class Terrain {
   constructor() {
@@ -24,7 +24,7 @@ export class Terrain {
   }
   isSolid(x, y) {
     const m = this.get(x, y);
-    return m === MAT_SNOW || m === MAT_STEEL || m === MAT_BRIDGE;
+    return m === MAT_SNOW || m === MAT_STEEL || m === MAT_BRIDGE || m === MAT_ONEWAY_R || m === MAT_ONEWAY_L;
   }
   setPixel(x, y, mat, r, g, b, a = 255) {
     x = x | 0; y = y | 0;
@@ -97,6 +97,23 @@ export class Terrain {
       }
     }
   }
+  fillOneWayRect(x0, y0, w, h, dir = 1) {
+    const mat = dir > 0 ? MAT_ONEWAY_R : MAT_ONEWAY_L;
+    for (let y = y0; y < y0 + h; y++) {
+      for (let x = x0; x < x0 + w; x++) {
+        if (!this.inBounds(x, y)) continue;
+        const lx = (x - x0) % 8;
+        const ly = (y - y0) % 8;
+        // Crisp pixel chevron pointing right (or left)
+        const cy = Math.abs(ly - 3.5);
+        const arrowHit = dir > 0
+          ? (lx === (5 - (cy | 0)) || lx === (4 - (cy | 0)))
+          : (lx === (2 + (cy | 0)) || lx === (3 + (cy | 0)));
+        if (arrowHit) this.setPixel(x, y, mat, 255, 209, 102);
+        else this.setPixel(x, y, mat, 152, 42, 54);
+      }
+    }
+  }
   fillWaterRect(x0, y0, w, h) {
     for (let y = y0; y < y0 + h; y++) {
       for (let x = x0; x < x0 + w; x++) {
@@ -108,13 +125,15 @@ export class Terrain {
       }
     }
   }
-  carveRect(x0, y0, w, h) {
+  carveRect(x0, y0, w, h, bashDir = 0) {
     let carved = 0, hitSteel = false;
     for (let y = y0; y < y0 + h; y++) {
       for (let x = x0; x < x0 + w; x++) {
         const m = this.get(x, y);
         if (m === MAT_STEEL) { hitSteel = true; }
-        else if (m === MAT_SNOW || m === MAT_BRIDGE) {
+        else if (m === MAT_ONEWAY_R && bashDir <= 0) { hitSteel = true; }
+        else if (m === MAT_ONEWAY_L && bashDir >= 0) { hitSteel = true; }
+        else if (m === MAT_SNOW || m === MAT_BRIDGE || m === MAT_ONEWAY_R || m === MAT_ONEWAY_L) {
           this.setPixel(x, y, MAT_AIR, 0, 0, 0, 0);
           carved++;
         }
@@ -129,7 +148,7 @@ export class Terrain {
       for (let dx = -radius; dx <= radius; dx++) {
         if (dx * dx + dy * dy <= r2) {
           const m = this.get(cx + dx, cy + dy);
-          if (m === MAT_SNOW || m === MAT_BRIDGE) {
+          if (m === MAT_SNOW || m === MAT_BRIDGE || m === MAT_ONEWAY_R || m === MAT_ONEWAY_L) {
             this.setPixel(cx + dx, cy + dy, MAT_AIR, 0, 0, 0, 0);
             carved++;
           }

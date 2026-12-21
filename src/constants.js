@@ -6,6 +6,8 @@ export const MAT_SNOW     = 1;
 export const MAT_STEEL    = 2;
 export const MAT_BRIDGE   = 3;
 export const MAT_WATER    = 4;
+export const MAT_ONEWAY_R = 5;
+export const MAT_ONEWAY_L = 6;
 
 export const SKILLS = [
   { id: 'blocker',   name: 'BLOCK', key: '1' },

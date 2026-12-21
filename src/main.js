@@ -1,4 +1,4 @@
-import { W, H, formatTime, SKILLS, STORAGE_KEY, rateToTicks } from './constants.js';
+import { W, H, formatTime, SKILLS, STORAGE_KEY, rateToTicks, PACKS } from './constants.js';
 import { Terrain, createPackBackdrops } from './terrain.js';
 import { LEVELS } from './levels.js';
 import { renderScene, makeSkillSvg } from './renderer.js';
@@ -160,7 +160,7 @@ function startLevel(idx, customObj = null) {
 
 function simStep() {
   tickCount++;
-  const packCfg = { snowSpeed: 1.0, wind: -0.14 };
+  const packCfg = PACKS[currentLevel ? (currentLevel.pack || 0) : 0];
   for (const f of snowflakes) {
     f.y += f.vy * packCfg.snowSpeed;
     f.x += packCfg.wind;

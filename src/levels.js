@@ -135,5 +135,26 @@ export const LEVELS = [
       t.fillSteelRect(294, 34, 10, 54);
       t.fillWaterRect(0, 164, 320, 16);
     }
+  },
+  {
+    id: 7, pack: 1, code: 'BLIZZARD 4', name: 'TWIN CHIMNEYS',
+    hint: 'RIDE THE BELT, BOUNCE UP, AND BASH THE ONE-WAY GATE!',
+    tutorial: false, total: 16, need: 12, time: 175, rate: 55,
+    spawn: { x: 46, y: 34 }, exit: { x: 274, y: 142 },
+    water: { y: 164, w: 224 },
+    conveyors: [{ x: 64, y: 82, w: 54, dir: 1 }],
+    trampolines: [{ x: 164, y: 124, power: 44 }],
+    skills: { blocker: 3, builder: 5, digger: 3, basher: 4, parachute: 4, firework: 3 },
+    buildTerrain(t) {
+      t.fillSnowRect(20, 82, 114, 16, true);
+      t.fillSteelRect(20, 34, 10, 50);
+      t.fillSnowRect(126, 124, 54, 16, true);
+      t.fillSnowRect(184, 94, 88, 16, true);
+      t.fillOneWayRect(222, 66, 20, 28, 1);
+      t.fillSteelRect(218, 56, 28, 10);
+      t.fillSnowRect(224, 142, 86, 38, false);
+      t.fillWaterRect(0, 164, 224, 16);
+      t.fillSteelRect(224, 168, 86, 12);
+    }
   }
 ];

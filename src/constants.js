@@ -18,6 +18,12 @@ export const SKILLS = [
   { id: 'firework',  name: 'BOOM',  key: '6' }
 ];
 
+export const PACKS = [
+  { id: 0, name: 'FLURRY',    snowSpeed: 1.0, wind: -0.14 },
+  { id: 1, name: 'BLIZZARD',  snowSpeed: 1.7, wind: -0.55 },
+  { id: 2, name: 'FROSTBITE', snowSpeed: 2.1, wind: -0.75 }
+];
+
 export const STORAGE_KEY = 'elf_rescue_91_v2';
 
 export function rateToTicks(r) {

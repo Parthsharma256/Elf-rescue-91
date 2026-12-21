@@ -1,4 +1,4 @@
-import { W, H, MAT_WATER, MAT_SNOW, MAT_STEEL, MAT_BRIDGE, MAT_ONEWAY_R, MAT_ONEWAY_L } from './constants.js';
+import { W, H, MAT_WATER } from './constants.js';
 
 export function makeSkillSvg(id) {
   const svgs = {
@@ -73,6 +73,22 @@ function drawConveyors(ctx, lvl, tickCount) {
     ctx.fillStyle = '#eef2ff';
     ctx.fillRect(cv.x, cv.y - 2, 2, 3);
     ctx.fillRect(cv.x + cv.w - 2, cv.y - 2, 2, 3);
+  }
+}
+
+function drawTrampolines(ctx, lvl, tickCount) {
+  for (let i = 0; i < lvl.trampolines.length; i++) {
+    const tr = lvl.trampolines[i];
+    const bx = tr.x | 0, by = tr.y | 0;
+    const pulse = (tickCount >> 3) & 1;
+    ctx.fillStyle = '#141824'; ctx.fillRect(bx - 6, by - 6, 12, 6);
+    ctx.fillStyle = '#e63946'; ctx.fillRect(bx - 5, by - 5, 10, 5);
+    ctx.fillStyle = '#ffd166';
+    ctx.fillRect(bx - 1, by - 5, 2, 5);
+    ctx.fillRect(bx - 5, by - 3, 10, 1);
+    ctx.fillStyle = pulse ? '#fff1a8' : '#ffd166';
+    ctx.fillRect(bx - 4, by - 7, 3, 2);
+    ctx.fillRect(bx + 1, by - 7, 3, 2);
   }
 }
 
@@ -204,41 +220,79 @@ export function renderMinimap(miniCtx, terrain, lvl, elves) {
 }
 
 export function renderScene(ctx, miniCtx, g) {
-  const { packBackdrops, terrain, stars, snowflakes, tickCount, currentLevel, elves, particles, hoveredElf, selectedSkill, state, skillCounts } = g;
-  const packId = currentLevel ? (currentLevel.pack || 0) : 0;
-  ctx.drawImage(packBackdrops[packId] || packBackdrops[0], 0, 0);
-  for (const s of stars) {
-    if (Math.sin(tickCount * 0.08 + s.phase) > -0.3) {
-      ctx.fillStyle = s.bright ? '#ffffff' : '#9eb8f0';
-      ctx.fillRect(s.x, s.y, 1, 1);
-    }
-  }
-  for (const f of snowflakes) {
-    ctx.fillStyle = f.size > 1 ? '#eaf4ff' : '#9ec2ea';
-    ctx.fillRect(f.x | 0, f.y | 0, f.size, f.size);
-  }
+  const { terrain, bgCanvases, activeLevel: lvl, stars, elves, particles, snowBg, state, paused, shake, tickCount, hoveredElf, selectedSkill, skillCounts, hoverPos, editor } = g;
   terrain.flush();
-  ctx.drawImage(terrain.canvas, 0, 0);
+
+  ctx.save();
+  if (shake > 0) {
+    ctx.translate(((Math.random() - 0.5) * shake) | 0, ((Math.random() - 0.5) * shake) | 0);
+  }
+
+  ctx.drawImage(bgCanvases[lvl.pack || 0], 0, 0);
+
+  for (let i = 0; i < stars.length; i++) {
+    const st = stars[i];
+    ctx.fillStyle = Math.sin(tickCount * 0.06 + st.phase) > 0.25 ? '#fff8d6' : '#657cb0';
+    ctx.fillRect(st.x, st.y, 1, 1);
+  }
+
   drawWater(ctx, terrain, tickCount);
-  if (currentLevel) {
-    drawConveyors(ctx, currentLevel, tickCount);
-    drawHatch(ctx, currentLevel.hatch.x, currentLevel.hatch.y);
-    drawExitCabin(ctx, currentLevel.exit.x, currentLevel.exit.y, tickCount);
+  ctx.drawImage(terrain.canvas, 0, 0);
+  drawConveyors(ctx, lvl, tickCount);
+  drawTrampolines(ctx, lvl, tickCount);
+  drawHatch(ctx, lvl.spawn.x, lvl.spawn.y);
+  drawExitCabin(ctx, lvl.exit.x, lvl.exit.y, tickCount);
+
+  for (let i = 0; i < elves.length; i++) {
+    if (elves[i].alive) drawElf(ctx, elves[i]);
   }
-  for (const e of elves) drawElf(ctx, e);
-  if (hoveredElf && hoveredElf.state !== 'dead' && hoveredElf.state !== 'saved') {
-    const hx = (hoveredElf.x | 0) - 6, hy = (hoveredElf.y | 0) - 11;
+
+  if (state === 'playing' && hoveredElf && hoveredElf.alive) {
+    drawHoverPreview(ctx, hoveredElf, selectedSkill);
+    const hx = hoveredElf.x | 0, hy = hoveredElf.y | 0;
     ctx.fillStyle = '#ffd166';
-    ctx.fillRect(hx, hy, 3, 1); ctx.fillRect(hx, hy, 1, 3);
-    ctx.fillRect(hx + 9, hy, 3, 1); ctx.fillRect(hx + 11, hy, 1, 3);
-    ctx.fillRect(hx, hy + 11, 3, 1); ctx.fillRect(hx, hy + 9, 1, 3);
-    ctx.fillRect(hx + 9, hy + 11, 3, 1); ctx.fillRect(hx + 11, hy + 9, 1, 3);
+    ctx.fillRect(hx - 6, hy - 13, 3, 1); ctx.fillRect(hx - 6, hy - 13, 1, 3);
+    ctx.fillRect(hx + 4, hy - 13, 3, 1); ctx.fillRect(hx + 6, hy - 13, 1, 3);
+    ctx.fillRect(hx - 6, hy + 1, 3, 1);  ctx.fillRect(hx - 6, hy - 1, 1, 3);
+    ctx.fillRect(hx + 4, hy + 1, 3, 1);  ctx.fillRect(hx + 6, hy - 1, 1, 3);
   }
-  if (hoveredElf) drawHoverPreview(ctx, hoveredElf, selectedSkill);
-  for (const p of particles) {
+
+  if (state === 'editor' && hoverPos) {
+    const sz = editor.brushSizes[editor.brushIdx];
+    const gx = ((hoverPos.x / 4) | 0) * 4;
+    const gy = ((hoverPos.y / 4) | 0) * 4;
+    ctx.strokeStyle = '#ffd166';
+    ctx.lineWidth = 1;
+    if (editor.tool === 'conveyor') ctx.strokeRect(gx - 20.5, gy - 2.5, 42, 5);
+    else if (editor.tool === 'spring') ctx.strokeRect(gx - 5.5, gy - 5.5, 11, 6);
+    else if (editor.tool === 'hatch' || editor.tool === 'exit') ctx.strokeRect(gx - 10.5, gy - 12.5, 21, 14);
+    else ctx.strokeRect(gx - (sz >> 1) + 0.5, gy - (sz >> 1) + 0.5, sz, sz);
+  }
+
+  for (let i = 0; i < particles.length; i++) {
+    const p = particles[i];
     ctx.fillStyle = p.color;
-    ctx.fillRect(p.x | 0, p.y | 0, p.size, p.size);
+    ctx.fillRect(p.x | 0, p.y | 0, p.sz, p.sz);
   }
-  if (currentLevel) drawTutorialOverlay(ctx, currentLevel, state, skillCounts, elves, tickCount);
-  if (miniCtx) renderMinimap(miniCtx, terrain, currentLevel, elves);
+
+  ctx.fillStyle = '#eef6ff';
+  for (let i = 0; i < snowBg.length; i++) {
+    const s = snowBg[i];
+    ctx.fillRect(s.x | 0, s.y | 0, s.sz, s.sz);
+  }
+
+  drawTutorialOverlay(ctx, lvl, state, skillCounts, elves, tickCount);
+
+  if (state === 'playing' && paused) {
+    ctx.fillStyle = '#141824'; ctx.fillRect(W / 2 - 68, 8, 136, 13);
+    ctx.fillStyle = '#ecab37';
+    ctx.fillRect(W / 2 - 68, 8, 136, 1); ctx.fillRect(W / 2 - 68, 20, 136, 1);
+    ctx.fillStyle = '#ffd166'; ctx.font = 'bold 6px monospace'; ctx.textAlign = 'center';
+    ctx.fillText('PAUSED - ASSIGN SKILLS', W / 2, 16);
+  }
+
+  ctx.restore();
+  if (state !== 'editor' && tickCount % 2 === 0) {
+    renderMinimap(miniCtx, terrain, lvl, elves);
+  }
 }

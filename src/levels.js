@@ -114,5 +114,26 @@ export const LEVELS = [
       t.fillWaterRect(0, 162, 230, 18);
       t.fillSteelRect(230, 168, 80, 12);
     }
+  },
+  {
+    id: 6, pack: 1, code: 'BLIZZARD 3', name: 'GIFT BOUNCE',
+    hint: 'GIFT TRAMPOLINES LAUNCH ELVES UP TO HIGH LEDGES!',
+    tutorial: false, total: 14, need: 10, time: 165, rate: 52,
+    spawn: { x: 48, y: 88 }, exit: { x: 266, y: 66 },
+    water: { y: 164, w: 320 },
+    conveyors: [],
+    trampolines: [
+      { x: 112, y: 130, power: 48 },
+      { x: 196, y: 98, power: 46 }
+    ],
+    skills: { blocker: 3, builder: 5, digger: 2, basher: 3, parachute: 4, firework: 2 },
+    buildTerrain(t) {
+      t.fillSnowRect(20, 130, 106, 20, true);
+      t.fillSteelRect(20, 88, 10, 44);
+      t.fillSnowRect(132, 98, 78, 18, true);
+      t.fillSnowRect(218, 66, 86, 22, true);
+      t.fillSteelRect(294, 34, 10, 54);
+      t.fillWaterRect(0, 164, 320, 16);
+    }
   }
 ];

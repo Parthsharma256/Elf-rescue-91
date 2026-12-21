@@ -96,7 +96,7 @@ function updateControlButtons() {
 function renderLevelGrid() {
   const grid = document.getElementById('levelGrid');
   grid.innerHTML = '';
-  const list = LEVELS;
+  const list = LEVELS.filter(l => l.pack === activePackTab);
   list.forEach(lvl => {
     const starsGot = progress[lvl.id] || 0;
     const card = document.createElement('div');
@@ -260,6 +260,14 @@ document.getElementById('btnAudio').addEventListener('click', ev => {
 
 document.getElementById('btnRateDown').addEventListener('click', () => { releaseRate = Math.max(10, releaseRate - 5); updateHud(); });
 document.getElementById('btnRateUp').addEventListener('click', () => { releaseRate = Math.min(99, releaseRate + 5); updateHud(); });
+
+document.querySelectorAll('.pack-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    activePackTab = Number(tab.dataset.pack);
+    document.querySelectorAll('.pack-tab').forEach(t => t.classList.toggle('active', Number(t.dataset.pack) === activePackTab));
+    renderLevelGrid();
+  });
+});
 
 window.addEventListener('keydown', ev => {
   const n = Number(ev.key);

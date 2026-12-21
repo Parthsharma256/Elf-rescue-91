@@ -733,6 +733,29 @@ canvas#minimap {
     margin: 0 0 8px;
   }
 
+.pack-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    margin-bottom: 8px;
+  }
+
+.pack-tab {
+    background: #2b3142;
+    color: var(--ink-muted);
+    border: 2px solid var(--bezel-lo);
+    padding: 5px 4px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px;
+    cursor: pointer;
+  }
+
+.pack-tab.active {
+    background: var(--key-active);
+    color: #1a0f00;
+    border-color: var(--key-active-hi);
+  }
+
 .level-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);

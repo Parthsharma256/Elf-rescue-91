@@ -156,5 +156,102 @@ export const LEVELS = [
       t.fillWaterRect(0, 164, 224, 16);
       t.fillSteelRect(224, 168, 86, 12);
     }
+  },
+
+  // ---------- PACK 3: FROSTBITE (High-Skill Finale Stages) ----------
+  {
+    id: 8, pack: 2, code: 'FROSTBITE 1', name: 'TRAMPOLINE EXPRESS',
+    hint: 'CHAIN TWO GIFT SPRINGS OVER THE FROZEN MOAT!',
+    tutorial: false, total: 16, need: 12, time: 170, rate: 56,
+    spawn: { x: 44, y: 78 }, exit: { x: 278, y: 82 },
+    water: { y: 162, w: 320 },
+    conveyors: [{ x: 126, y: 112, w: 46, dir: 1 }],
+    trampolines: [
+      { x: 90, y: 126, power: 44 },
+      { x: 186, y: 112, power: 46 }
+    ],
+    skills: { blocker: 3, builder: 6, digger: 2, basher: 2, parachute: 6, firework: 2 },
+    buildTerrain(t) {
+      t.fillSnowRect(18, 126, 86, 18, true);
+      t.fillSteelRect(18, 78, 10, 50);
+      t.fillSnowRect(114, 112, 86, 16, true);
+      t.fillSnowRect(214, 82, 92, 20, true);
+      t.fillSteelRect(296, 48, 10, 54);
+      t.fillWaterRect(0, 162, 320, 18);
+    }
+  },
+  {
+    id: 9, pack: 2, code: 'FROSTBITE 2', name: 'STEEL LABYRINTH',
+    hint: 'FIND THE SNOW POCKETS BETWEEN THE RIVETED STEEL!',
+    tutorial: false, total: 16, need: 12, time: 185, rate: 54,
+    spawn: { x: 50, y: 26 }, exit: { x: 268, y: 148 },
+    water: { y: 164, w: 204 },
+    conveyors: [{ x: 100, y: 110, w: 48, dir: 1 }],
+    trampolines: [],
+    skills: { blocker: 4, builder: 5, digger: 4, basher: 4, parachute: 6, firework: 3 },
+    buildTerrain(t) {
+      t.fillSteelRect(22, 60, 74, 12);
+      t.fillSnowRect(96, 60, 44, 14, true);
+      t.fillSteelRect(140, 60, 62, 12);
+      t.fillSteelRect(22, 26, 10, 36);
+      t.fillSteelRect(192, 26, 10, 46);
+      t.fillSnowRect(48, 110, 146, 14, true);
+      t.fillSteelRect(48, 78, 10, 34);
+      t.fillOneWayRect(156, 82, 20, 28, 1);
+      t.fillSteelRect(152, 72, 28, 10);
+      t.fillSnowRect(204, 148, 104, 32, false);
+      t.fillWaterRect(0, 164, 204, 16);
+      t.fillSteelRect(204, 168, 104, 12);
+    }
+  },
+  {
+    id: 10, pack: 2, code: 'FROSTBITE 3', name: 'CANDY EXPRESS',
+    hint: 'BEAT THE REVERSE CONVEYOR WITH A WELL-TIMED BRIDGE!',
+    tutorial: false, total: 18, need: 14, time: 190, rate: 58,
+    spawn: { x: 46, y: 34 }, exit: { x: 274, y: 142 },
+    water: { y: 164, w: 224 },
+    conveyors: [
+      { x: 74, y: 76, w: 50, dir: -1 },
+      { x: 164, y: 112, w: 46, dir: 1 }
+    ],
+    trampolines: [{ x: 220, y: 112, power: 38 }],
+    skills: { blocker: 4, builder: 7, digger: 3, basher: 4, parachute: 6, firework: 3 },
+    buildTerrain(t) {
+      t.fillSnowRect(20, 76, 120, 16, true);
+      t.fillSteelRect(20, 34, 10, 44);
+      t.fillSnowRect(150, 112, 82, 16, true);
+      t.fillSnowRect(224, 142, 84, 38, false);
+      t.fillOneWayRect(236, 114, 18, 28, 1);
+      t.fillSteelRect(232, 104, 26, 10);
+      t.fillWaterRect(0, 164, 224, 16);
+      t.fillSteelRect(224, 168, 84, 12);
+    }
+  },
+  {
+    id: 11, pack: 2, code: 'FROSTBITE 4', name: "SANTA'S SLEIGH",
+    hint: 'GRAND FINALE! COMBINE EVERY SKILL AND MECHANIC!',
+    tutorial: false, total: 20, need: 15, time: 210, rate: 60,
+    spawn: { x: 44, y: 26 }, exit: { x: 276, y: 74 },
+    water: { y: 164, w: 320 },
+    conveyors: [{ x: 70, y: 116, w: 52, dir: 1 }],
+    trampolines: [
+      { x: 144, y: 116, power: 44 },
+      { x: 216, y: 110, power: 48 }
+    ],
+    skills: { blocker: 5, builder: 7, digger: 4, basher: 5, parachute: 8, firework: 4 },
+    buildTerrain(t) {
+      t.fillSteelRect(18, 60, 56, 12);
+      t.fillSnowRect(74, 60, 48, 14, true);
+      t.fillSteelRect(18, 26, 10, 36);
+      t.fillSteelRect(122, 26, 10, 48);
+      t.fillSnowRect(46, 116, 112, 16, true);
+      t.fillSteelRect(46, 84, 10, 34);
+      t.fillSnowRect(166, 110, 62, 16, true);
+      t.fillOneWayRect(182, 82, 18, 28, 1);
+      t.fillSteelRect(178, 72, 26, 10);
+      t.fillSnowRect(236, 74, 72, 20, true);
+      t.fillSteelRect(298, 42, 10, 52);
+      t.fillWaterRect(0, 164, 320, 16);
+    }
   }
 ];

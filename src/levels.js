@@ -93,5 +93,26 @@ export const LEVELS = [
       t.fillWaterRect(0, 164, 210, 16);
       t.fillSteelRect(210, 168, 98, 12);
     }
+  },
+  {
+    id: 5, pack: 1, code: 'BLIZZARD 2', name: 'TOY CONVEYOR',
+    hint: 'CONVEYOR BELTS PUSH ELVES! BRIDGE BEFORE THE EDGE!',
+    tutorial: false, total: 14, need: 10, time: 160, rate: 50,
+    spawn: { x: 46, y: 36 }, exit: { x: 274, y: 136 },
+    water: { y: 162, w: 230 },
+    conveyors: [
+      { x: 66, y: 74, w: 62, dir: 1 },
+      { x: 162, y: 108, w: 58, dir: -1 }
+    ],
+    trampolines: [],
+    skills: { blocker: 3, builder: 6, digger: 2, basher: 3, parachute: 6, firework: 2 },
+    buildTerrain(t) {
+      t.fillSnowRect(22, 74, 122, 16, true);
+      t.fillSteelRect(22, 36, 10, 40);
+      t.fillSnowRect(148, 108, 86, 16, true);
+      t.fillSnowRect(230, 136, 80, 44, false);
+      t.fillWaterRect(0, 162, 230, 18);
+      t.fillSteelRect(230, 168, 80, 12);
+    }
   }
 ];

@@ -59,6 +59,23 @@ function drawExitCabin(ctx, x, y, tickCount) {
   }
 }
 
+function drawConveyors(ctx, lvl, tickCount) {
+  for (let i = 0; i < lvl.conveyors.length; i++) {
+    const cv = lvl.conveyors[i];
+    ctx.fillStyle = '#141824'; ctx.fillRect(cv.x - 1, cv.y - 3, cv.w + 2, 5);
+    ctx.fillStyle = '#3d4f97'; ctx.fillRect(cv.x, cv.y - 2, cv.w, 3);
+    const phase = ((tickCount >> 1) * cv.dir) & 7;
+    ctx.fillStyle = '#ffd166';
+    for (let rx = 0; rx < cv.w; rx += 6) {
+      const px = cv.x + ((rx + phase + 80) % cv.w);
+      ctx.fillRect(px, cv.y - 2, 2, 1);
+    }
+    ctx.fillStyle = '#eef2ff';
+    ctx.fillRect(cv.x, cv.y - 2, 2, 3);
+    ctx.fillRect(cv.x + cv.w - 2, cv.y - 2, 2, 3);
+  }
+}
+
 function drawWater(ctx, terrain, tickCount) {
   for (let y = 136; y < H; y += 2) {
     let runStart = -1;
@@ -204,6 +221,7 @@ export function renderScene(ctx, miniCtx, g) {
   ctx.drawImage(terrain.canvas, 0, 0);
   drawWater(ctx, terrain, tickCount);
   if (currentLevel) {
+    drawConveyors(ctx, currentLevel, tickCount);
     drawHatch(ctx, currentLevel.hatch.x, currentLevel.hatch.y);
     drawExitCabin(ctx, currentLevel.exit.x, currentLevel.exit.y, tickCount);
   }

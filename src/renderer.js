@@ -133,6 +133,29 @@ function drawElf(ctx, e) {
   }
 }
 
+function drawTutorialOverlay(ctx, lvl, state, skillCounts, elves, tickCount) {
+  if (!lvl.tutorial || state !== 'playing') return;
+  if (skillCounts.digger < lvl.skills.digger) return;
+  const target = elves.find(e => e.alive && e.action === 'walk' && e.y < 95);
+  if (!target) return;
+  const bob = ((Math.sin(tickCount * 0.2) * 2) | 0);
+  const tx = target.x | 0;
+  const ty = (target.y - 16 + bob) | 0;
+  ctx.fillStyle = '#141824'; ctx.fillRect(tx - 2, ty - 6, 5, 6);
+  ctx.fillStyle = '#ffd166';
+  ctx.fillRect(tx - 1, ty - 5, 3, 4);
+  ctx.fillRect(tx - 3, ty - 1, 7, 1);
+  ctx.fillRect(tx - 2, ty, 5, 1);
+  ctx.fillRect(tx - 1, ty + 1, 3, 1);
+  const lx = Math.max(58, Math.min(W - 58, tx));
+  const ly = 96;
+  ctx.fillStyle = '#141824'; ctx.fillRect(lx - 34, ly, 68, 11);
+  ctx.fillStyle = '#ffd166';
+  ctx.fillRect(lx - 34, ly, 68, 1); ctx.fillRect(lx - 34, ly + 10, 68, 1);
+  ctx.font = 'bold 6px monospace'; ctx.textAlign = 'center';
+  ctx.fillText('TAP ELF TO DIG', lx, ly + 8);
+}
+
 export function renderScene(ctx, miniCtx, g) {
   const { packBackdrops, terrain, stars, snowflakes, tickCount, currentLevel, elves, particles, hoveredElf, selectedSkill, state, skillCounts } = g;
   const packId = currentLevel ? (currentLevel.pack || 0) : 0;
@@ -155,8 +178,17 @@ export function renderScene(ctx, miniCtx, g) {
     drawExitCabin(ctx, currentLevel.exit.x, currentLevel.exit.y, tickCount);
   }
   for (const e of elves) drawElf(ctx, e);
+  if (hoveredElf && hoveredElf.state !== 'dead' && hoveredElf.state !== 'saved') {
+    const hx = (hoveredElf.x | 0) - 6, hy = (hoveredElf.y | 0) - 11;
+    ctx.fillStyle = '#ffd166';
+    ctx.fillRect(hx, hy, 3, 1); ctx.fillRect(hx, hy, 1, 3);
+    ctx.fillRect(hx + 9, hy, 3, 1); ctx.fillRect(hx + 11, hy, 1, 3);
+    ctx.fillRect(hx, hy + 11, 3, 1); ctx.fillRect(hx, hy + 9, 1, 3);
+    ctx.fillRect(hx + 9, hy + 11, 3, 1); ctx.fillRect(hx + 11, hy + 9, 1, 3);
+  }
   for (const p of particles) {
     ctx.fillStyle = p.color;
     ctx.fillRect(p.x | 0, p.y | 0, p.size, p.size);
   }
+  if (currentLevel) drawTutorialOverlay(ctx, currentLevel, state, skillCounts, elves, tickCount);
 }

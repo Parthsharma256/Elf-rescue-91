@@ -218,6 +218,12 @@ canvas.addEventListener('pointerdown', ev => {
   }
 });
 
+canvas.addEventListener('pointermove', ev => {
+  if (state !== 'playing') { hoveredElf = null; return; }
+  const pt = getCanvasCoords(ev);
+  hoveredElf = findElfAt(elves, pt.x, pt.y);
+});
+
 document.getElementById('btnPause').addEventListener('click', () => { paused = !paused; updateControlButtons(); });
 document.getElementById('btnSpeed').addEventListener('click', () => { speedMul = speedMul === 1 ? 2 : 1; updateControlButtons(); });
 document.getElementById('btnRestart').addEventListener('click', () => startLevel(currentLevelIdx));

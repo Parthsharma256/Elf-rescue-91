@@ -9,7 +9,9 @@ const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
 const stageWrap = document.getElementById('stageWrap');
 ctx.imageSmoothingEnabled = false;
-const miniCtx = null;
+const miniCanvas = document.getElementById('minimap');
+const miniCtx = miniCanvas.getContext('2d');
+miniCtx.imageSmoothingEnabled = false;
 
 const terrain = new Terrain();
 const packBackdrops = createPackBackdrops();

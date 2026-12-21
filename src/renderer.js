@@ -1,4 +1,4 @@
-import { W, H, MAT_WATER } from './constants.js';
+import { W, H, MAT_WATER, MAT_SNOW, MAT_STEEL, MAT_BRIDGE } from './constants.js';
 
 export function makeSkillSvg(id) {
   const svgs = {
@@ -156,6 +156,27 @@ function drawTutorialOverlay(ctx, lvl, state, skillCounts, elves, tickCount) {
   ctx.fillText('TAP ELF TO DIG', lx, ly + 8);
 }
 
+export function renderMinimap(miniCtx, terrain, lvl, elves) {
+  miniCtx.fillStyle = '#0e1738';
+  miniCtx.fillRect(0, 0, 160, 90);
+  for (let y = 0; y < H; y += 2) {
+    for (let x = 0; x < W; x += 2) {
+      const m = terrain.get(x, y);
+      if (m === MAT_SNOW) { miniCtx.fillStyle = '#c8e4ff'; miniCtx.fillRect(x >> 1, y >> 1, 1, 1); }
+      else if (m === MAT_STEEL) { miniCtx.fillStyle = '#7a8aba'; miniCtx.fillRect(x >> 1, y >> 1, 1, 1); }
+      else if (m === MAT_BRIDGE) { miniCtx.fillStyle = '#ff4757'; miniCtx.fillRect(x >> 1, y >> 1, 1, 1); }
+      else if (m === MAT_WATER) { miniCtx.fillStyle = '#3cb7f0'; miniCtx.fillRect(x >> 1, y >> 1, 1, 1); }
+    }
+  }
+  if (lvl) {
+    miniCtx.fillStyle = '#ffd166'; miniCtx.fillRect((lvl.exit.x >> 1) - 2, (lvl.exit.y >> 1) - 2, 4, 4);
+    miniCtx.fillStyle = '#ff6b6b'; miniCtx.fillRect((lvl.hatch.x >> 1) - 1, (lvl.hatch.y >> 1) - 1, 3, 2);
+  }
+  miniCtx.fillStyle = '#2ec474';
+  for (const e of elves) {
+    if (e.state !== 'dead' && e.state !== 'saved') miniCtx.fillRect(e.x >> 1, (e.y >> 1) - 1, 2, 2);
+  }
+}
 export function renderScene(ctx, miniCtx, g) {
   const { packBackdrops, terrain, stars, snowflakes, tickCount, currentLevel, elves, particles, hoveredElf, selectedSkill, state, skillCounts } = g;
   const packId = currentLevel ? (currentLevel.pack || 0) : 0;
@@ -191,4 +212,5 @@ export function renderScene(ctx, miniCtx, g) {
     ctx.fillRect(p.x | 0, p.y | 0, p.size, p.size);
   }
   if (currentLevel) drawTutorialOverlay(ctx, currentLevel, state, skillCounts, elves, tickCount);
+  if (miniCtx) renderMinimap(miniCtx, terrain, currentLevel, elves);
 }

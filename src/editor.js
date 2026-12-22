@@ -77,3 +77,33 @@ export function applyEditorTool(editor, px, py) {
     if (editor.rects.length > 260) editor.rects.shift();
   }
 }
+
+export function encodeEditorLevel(editor) {
+  const payload = {
+    v: 2, p: editor.pack, tot: editor.total, nd: editor.need,
+    sp: [editor.spawn.x, editor.spawn.y], ex: [editor.exit.x, editor.exit.y],
+    r: editor.rects.map(r => [r.t[0], r.x, r.y, r.w, r.h]),
+    cv: editor.conveyors.map(c => [c.x, c.y, c.w, c.dir]),
+    tr: editor.trampolines.map(tr => [tr.x, tr.y, tr.power])
+  };
+  return 'ELF91:' + btoa(JSON.stringify(payload));
+}
+
+export function decodeEditorLevel(editor, str) {
+  try {
+    const clean = str.trim().replace(/^ELF91:/, '');
+    const d = JSON.parse(atob(clean));
+    const mapT = { s: 'snow', t: 'steel', w: 'water', o: 'oneway', e: 'erase' };
+    editor.pack = Math.max(0, Math.min(2, d.p | 0));
+    editor.total = Math.max(4, Math.min(24, d.tot || 10));
+    editor.need = Math.max(1, Math.min(editor.total, d.nd || 6));
+    editor.spawn = { x: d.sp[0] | 0, y: d.sp[1] | 0 };
+    editor.exit = { x: d.ex[0] | 0, y: d.ex[1] | 0 };
+    editor.rects = (d.r || []).map(a => ({ t: mapT[a[0]] || 'snow', x: a[1] | 0, y: a[2] | 0, w: a[3] | 0, h: a[4] | 0 }));
+    editor.conveyors = (d.cv || []).map(a => ({ x: a[0] | 0, y: a[1] | 0, w: a[2] | 0, dir: a[3] || 1 }));
+    editor.trampolines = (d.tr || []).map(a => ({ x: a[0] | 0, y: a[1] | 0, power: a[2] || 46 }));
+    return true;
+  } catch (_) {
+    return false;
+  }
+}

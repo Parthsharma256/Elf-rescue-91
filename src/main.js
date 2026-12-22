@@ -1,10 +1,10 @@
 import { W, H, formatTime, SKILLS, STORAGE_KEY, rateToTicks, PACKS } from './constants.js';
 import { Terrain, createPackBackdrops } from './terrain.js';
-import { LEVELS } from './levels.js';
+import { LEVELS, PRESET_CODES } from './levels.js';
 import { renderScene, makeSkillSvg } from './renderer.js';
 import { createElf, stepElf, findElfAt, spawnParticles, assignSkillToElf } from './physics.js';
 import { audio } from './audio.js';
-import { createEditorState, buildCustomLevelObject, applyEditorTool } from './editor.js';
+import { createEditorState, buildCustomLevelObject, applyEditorTool, encodeEditorLevel, decodeEditorLevel } from './editor.js';
 
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
@@ -332,6 +332,38 @@ document.getElementById('btnEdTest').addEventListener('click', () => {
   startLevel(0, buildCustomLevelObject(editor));
 });
 document.getElementById('btnBackEdit').addEventListener('click', () => openEditor());
+
+document.getElementById('btnEdCode').addEventListener('click', () => {
+  document.getElementById('codeInput').value = encodeEditorLevel(editor);
+  document.getElementById('codeOverlay').classList.remove('hidden');
+});
+document.getElementById('btnCloseCode').addEventListener('click', () => document.getElementById('codeOverlay').classList.add('hidden'));
+document.getElementById('btnCopyCode').addEventListener('click', () => {
+  const inp = document.getElementById('codeInput');
+  inp.select();
+  try { navigator.clipboard.writeText(inp.value); } catch {}
+  showToast('CODE COPIED!');
+});
+document.getElementById('btnImportCode').addEventListener('click', () => {
+  if (decodeEditorLevel(editor, document.getElementById('codeInput').value)) {
+    updateEditorButtons();
+    refreshEditorCanvas();
+    document.getElementById('codeOverlay').classList.add('hidden');
+    showToast('STAGE LOADED!');
+  }
+});
+document.getElementById('btnPresetA').addEventListener('click', () => {
+  document.getElementById('codeInput').value = PRESET_CODES.iceBridge;
+  decodeEditorLevel(editor, PRESET_CODES.iceBridge);
+  updateEditorButtons();
+  refreshEditorCanvas();
+});
+document.getElementById('btnPresetB').addEventListener('click', () => {
+  document.getElementById('codeInput').value = PRESET_CODES.springVault;
+  decodeEditorLevel(editor, PRESET_CODES.springVault);
+  updateEditorButtons();
+  refreshEditorCanvas();
+});
 
 window.addEventListener('keydown', ev => {
   const n = Number(ev.key);

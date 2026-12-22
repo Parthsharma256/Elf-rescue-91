@@ -72,6 +72,23 @@
           </div>
         </div>
       </div>
+
+      <!-- SHARE CODE MODAL -->
+      <div class="overlay hidden" id="codeOverlay">
+        <div class="modal">
+          <h2 class="title-logo">LEVEL CODE</h2>
+          <textarea class="code-area" id="codeInput" placeholder="Paste an ELF91 stage code here..."></textarea>
+          <div class="btn-row" style="margin-bottom:8px;">
+            <button class="btn-primary" id="btnCopyCode">COPY CODE</button>
+            <button class="btn-secondary" id="btnImportCode">LOAD CODE</button>
+            <button class="btn-secondary" id="btnCloseCode">CLOSE</button>
+          </div>
+          <div class="btn-row">
+            <button class="mini-btn" id="btnPresetA">STARTER: ICE BRIDGE</button>
+            <button class="mini-btn" id="btnPresetB">STARTER: SPRING VAULT</button>
+          </div>
+        </div>
+      </div>
     </main>
     <!-- SLIM HARDWARE CHASSIS FOOTER STRIP -->
     <div class="chassis-strip">
@@ -158,6 +175,7 @@
       <div class="ed-row">
         <button class="ed-btn" id="btnBrushSz">SZ:M</button>
         <button class="ed-btn" id="btnEdClear">CLEAR</button>
+        <button class="ed-btn" id="btnEdCode">CODE</button>
       </div>
       <div class="ed-meta">
         <button id="btnEdGoal">GOAL: 6/10</button>

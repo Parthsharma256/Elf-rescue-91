@@ -481,6 +481,16 @@ canvas#minimap {
     transform: translateY(1px);
   }
 
+.skill-btn.selected {
+    background: linear-gradient(180deg, #f5c249 0%, #e48600 100%);
+    border-top: 3px solid var(--key-active-hi);
+    border-left: 3px solid var(--key-active-hi);
+    border-right: 3px solid var(--key-active-lo);
+    border-bottom: 3px solid var(--key-active-lo);
+    box-shadow: 0 0 0 2px #ffd166;
+    color: #1a0f00;
+  }
+
 .skill-btn:disabled {
     background: #41485c;
     border-top-color: #555e75;
@@ -506,6 +516,8 @@ canvas#minimap {
     font-weight: 700;
     color: #36415e;
   }
+
+.skill-btn.selected .skill-key { color: #5c2e00; }
 
 .skill-btn:disabled .skill-key { color: #677087; }
 
@@ -602,6 +614,73 @@ canvas#minimap {
     border-right-color: var(--key-active-lo);
     border-bottom-color: var(--key-active-lo);
     color: #1a0f00;
+  }
+
+.ed-badge {
+    background: var(--led-bg);
+    border: 2px solid var(--rail-hi);
+    color: var(--led-gold);
+    text-align: center;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px;
+    padding: 5px 4px;
+  }
+
+.ed-tools {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 5px;
+  }
+
+.ed-btn {
+    background: var(--key-face);
+    color: var(--ink-dark);
+    border-top: 2px solid var(--key-hi);
+    border-left: 2px solid var(--key-hi);
+    border-right: 2px solid var(--key-lo);
+    border-bottom: 2px solid var(--key-lo);
+    padding: 6px 4px;
+    font-family: 'Silkscreen', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+  }
+
+.ed-btn.selected {
+    background: var(--key-active);
+    border-top-color: var(--key-active-hi);
+    border-left-color: var(--key-active-hi);
+    border-right-color: var(--key-active-lo);
+    border-bottom-color: var(--key-active-lo);
+    color: #1a0f00;
+  }
+
+.ed-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+  }
+
+.ed-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    background: var(--led-bg);
+    border: 2px solid var(--rail-hi);
+    padding: 4px;
+    font-size: 8px;
+    color: #d69854;
+  }
+
+.ed-meta button {
+    background: #283045;
+    color: var(--led-gold);
+    border: 1px solid #4b5980;
+    font-family: 'Silkscreen', monospace;
+    font-size: 8px;
+    padding: 3px 2px;
+    cursor: pointer;
   }
 
 .overlay {

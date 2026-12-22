@@ -31,6 +31,7 @@
           <div class="arcade-actions">
             <button class="arcade-btn-play" id="btnStartPlay">PRESS START</button>
             <button class="arcade-btn-sub" id="btnTitleLevels">STAGES</button>
+            <button class="arcade-btn-sub" id="btnTitleEditor">EDITOR</button>
           </div>
         </div>
         <div class="arcade-foot">1991 NORTH POLE WORKS</div>
@@ -47,6 +48,7 @@
           </div>
           <div class="level-grid" id="levelGrid"></div>
           <div class="btn-row">
+            <button class="btn-primary" id="btnOpenEditorFromLevels">WORKSHOP EDITOR</button>
             <button class="btn-secondary" id="btnCloseLevels">CLOSE</button>
           </div>
         </div>
@@ -137,6 +139,30 @@
           <span>RETRY</span>
         </button>
       </div>
+    </div>
+    <!-- WORKSHOP EDITOR RAIL -->
+    <div class="rail-pane hidden" id="editorRail">
+      <div class="ed-badge">WORKSHOP EDITOR</div>
+      <div class="ed-tools" id="edTools">
+        <button class="ed-btn selected" data-tool="snow">SNOW</button>
+        <button class="ed-btn" data-tool="steel">STEEL</button>
+        <button class="ed-btn" data-tool="water">WATER</button>
+        <button class="ed-btn" data-tool="oneway">1-WAY &gt;</button>
+        <button class="ed-btn" data-tool="conveyor">BELT</button>
+        <button class="ed-btn" data-tool="spring">SPRING</button>
+        <button class="ed-btn" data-tool="hatch">HATCH</button>
+        <button class="ed-btn" data-tool="exit">CABIN</button>
+        <button class="ed-btn" data-tool="erase" style="grid-column: span 2;">ERASER</button>
+      </div>
+      <div class="ed-row">
+        <button class="ed-btn" id="btnBrushSz">SZ:M</button>
+        <button class="ed-btn" id="btnEdClear">CLEAR</button>
+      </div>
+      <div class="ed-meta">
+        <button id="btnEdGoal">GOAL: 6/10</button>
+        <button id="btnEdPack">SKY: FLURRY</button>
+      </div>
+      <button class="btn-secondary" id="btnEdExit" style="width:100%;">EXIT EDITOR</button>
     </div>
   </aside>
 </div>

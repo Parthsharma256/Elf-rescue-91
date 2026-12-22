@@ -4,6 +4,7 @@ import { LEVELS } from './levels.js';
 import { renderScene, makeSkillSvg } from './renderer.js';
 import { createElf, stepElf, findElfAt, spawnParticles, assignSkillToElf } from './physics.js';
 import { audio } from './audio.js';
+import { createEditorState, buildCustomLevelObject } from './editor.js';
 
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
@@ -43,6 +44,8 @@ let paused = false;
 let releaseRate = 50;
 let progress = {};
 let activePackTab = 0;
+const editor = createEditorState();
+let isTestingCustom = false;
 
 function loadProgress() {
   try { progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch { progress = {}; }
@@ -128,6 +131,35 @@ function finishLevel() {
   document.getElementById('resTime').textContent = formatTime(timeRemaining);
   document.getElementById('resMsg').textContent = won ? 'GREAT JOB! ONWARD TO THE NEXT STAGE.' : 'NEED MORE ELVES AT THE SLEIGH CABIN.';
   document.getElementById('resultOverlay').classList.remove('hidden');
+}
+
+function setRailMode(mode) {
+  document.getElementById('playRail').classList.toggle('hidden', mode !== 'play');
+  document.getElementById('editorRail').classList.toggle('hidden', mode !== 'editor');
+}
+function updateEditorButtons() {
+  document.getElementById('btnBrushSz').textContent = 'SZ:' + ['S', 'M', 'L'][editor.brushIdx];
+  document.getElementById('btnEdGoal').textContent = 'GOAL: ' + editor.required + '/' + editor.total;
+  document.getElementById('btnEdPack').textContent = 'SKY: ' + PACKS[editor.pack].name;
+}
+function refreshEditorCanvas() {
+  currentLevel = buildCustomLevelObject(editor);
+  terrain.clear();
+  currentLevel.build(terrain);
+  document.getElementById('hudLevelNum').textContent = 'WORKSHOP';
+  document.getElementById('hudLevelName').textContent = 'CUSTOM STAGE';
+}
+function openEditor() {
+  state = 'editor';
+  isTestingCustom = false;
+  elves = [];
+  particles = [];
+  document.getElementById('titleOverlay').classList.add('hidden');
+  document.getElementById('levelOverlay').classList.add('hidden');
+  document.getElementById('resultOverlay').classList.add('hidden');
+  setRailMode('editor');
+  updateEditorButtons();
+  refreshEditorCanvas();
 }
 
 function startLevel(idx, customObj = null) {
@@ -273,6 +305,20 @@ document.getElementById('btnTrack').addEventListener('click', ev => {
   const num = audio.nextTrack();
   ev.currentTarget.textContent = 'BGM:' + num;
 });
+
+document.getElementById('btnTitleEditor').addEventListener('click', openEditor);
+document.getElementById('btnOpenEditorFromLevels').addEventListener('click', openEditor);
+document.getElementById('btnEdExit').addEventListener('click', () => { setRailMode('play'); startLevel(currentLevelIdx); });
+document.querySelectorAll('#edTools .ed-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    editor.tool = btn.dataset.tool;
+    document.querySelectorAll('#edTools .ed-btn').forEach(b => b.classList.toggle('selected', b === btn));
+  });
+});
+document.getElementById('btnBrushSz').addEventListener('click', () => { editor.brushIdx = (editor.brushIdx + 1) % 3; updateEditorButtons(); });
+document.getElementById('btnEdClear').addEventListener('click', () => { editor.strokes = []; editor.conveyors = []; editor.trampolines = []; refreshEditorCanvas(); });
+document.getElementById('btnEdGoal').addEventListener('click', () => { editor.required = editor.required >= editor.total ? 4 : editor.required + 2; updateEditorButtons(); });
+document.getElementById('btnEdPack').addEventListener('click', () => { editor.pack = (editor.pack + 1) % PACKS.length; updateEditorButtons(); refreshEditorCanvas(); });
 
 window.addEventListener('keydown', ev => {
   const n = Number(ev.key);

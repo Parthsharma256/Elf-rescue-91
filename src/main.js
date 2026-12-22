@@ -188,6 +188,7 @@ function startLevel(idx, customObj = null) {
   updateControlButtons();
   document.getElementById('resultOverlay').classList.add('hidden');
   if (currentLevel.hint) showToast(currentLevel.hint, 3600);
+  document.getElementById('btnBackEdit').classList.toggle('hidden', !customObj);
 }
 
 function simStep() {
@@ -324,6 +325,13 @@ document.getElementById('btnBrushSz').addEventListener('click', () => { editor.b
 document.getElementById('btnEdClear').addEventListener('click', () => { editor.strokes = []; editor.conveyors = []; editor.trampolines = []; refreshEditorCanvas(); });
 document.getElementById('btnEdGoal').addEventListener('click', () => { editor.required = editor.required >= editor.total ? 4 : editor.required + 2; updateEditorButtons(); });
 document.getElementById('btnEdPack').addEventListener('click', () => { editor.pack = (editor.pack + 1) % PACKS.length; updateEditorButtons(); refreshEditorCanvas(); });
+
+document.getElementById('btnEdTest').addEventListener('click', () => {
+  isTestingCustom = true;
+  setRailMode('play');
+  startLevel(0, buildCustomLevelObject(editor));
+});
+document.getElementById('btnBackEdit').addEventListener('click', () => openEditor());
 
 window.addEventListener('keydown', ev => {
   const n = Number(ev.key);

@@ -50,3 +50,30 @@ export function buildCustomLevelObject(editor) {
     }
   };
 }
+
+export function applyEditorTool(editor, px, py) {
+  const gx = ((px / 4) | 0) * 4;
+  const gy = ((py / 4) | 0) * 4;
+  const sz = editor.brushSizes[editor.brushIdx];
+  const t = editor.tool;
+  if (t === 'hatch') {
+    editor.spawn = { x: Math.max(20, Math.min(W - 20, gx)), y: Math.max(16, Math.min(H - 30, gy)) };
+  } else if (t === 'exit') {
+    editor.exit = { x: Math.max(20, Math.min(W - 20, gx)), y: Math.max(28, Math.min(H - 12, gy)) };
+  } else if (t === 'conveyor') {
+    editor.conveyors.push({ x: Math.max(4, gx - 20), y: gy, w: 42, dir: 1 });
+    editor.painting = false;
+  } else if (t === 'spring') {
+    editor.trampolines.push({ x: gx, y: gy, power: 46 });
+    editor.painting = false;
+  } else {
+    const rx = Math.max(0, gx - (sz >> 1));
+    const ry = Math.max(0, gy - (sz >> 1));
+    editor.rects.push({ t, x: rx, y: ry, w: sz, h: sz });
+    if (t === 'erase') {
+      editor.conveyors = editor.conveyors.filter(c => !(gx >= c.x - 4 && gx <= c.x + c.w + 4 && Math.abs(gy - c.y) < 10));
+      editor.trampolines = editor.trampolines.filter(tr => Math.hypot(tr.x - gx, tr.y - gy) > 12);
+    }
+    if (editor.rects.length > 260) editor.rects.shift();
+  }
+}

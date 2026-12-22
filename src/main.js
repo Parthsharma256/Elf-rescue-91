@@ -4,7 +4,7 @@ import { LEVELS } from './levels.js';
 import { renderScene, makeSkillSvg } from './renderer.js';
 import { createElf, stepElf, findElfAt, spawnParticles, assignSkillToElf } from './physics.js';
 import { audio } from './audio.js';
-import { createEditorState, buildCustomLevelObject } from './editor.js';
+import { createEditorState, buildCustomLevelObject, applyEditorTool } from './editor.js';
 
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
@@ -245,6 +245,11 @@ function getCanvasCoords(ev) {
 
 canvas.addEventListener('pointerdown', ev => {
   const pt = getCanvasCoords(ev);
+  if (state === 'editor') {
+    applyEditorTool(editor, pt.x, pt.y);
+    refreshEditorCanvas();
+    return;
+  }
   if (state !== 'playing') return;
   const target = findElfAt(elves, pt.x, pt.y);
   if (target && assignSkillToElf(target, selectedSkill, skillCounts, particles, showToast)) {

@@ -269,6 +269,11 @@ document.querySelectorAll('.pack-tab').forEach(tab => {
   });
 });
 
+document.getElementById('btnTrack').addEventListener('click', ev => {
+  const num = audio.nextTrack();
+  ev.currentTarget.textContent = 'BGM:' + num;
+});
+
 window.addEventListener('keydown', ev => {
   const n = Number(ev.key);
   if (n >= 1 && n <= 6) {

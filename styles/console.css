@@ -178,396 +178,263 @@ html, body {
 }
 
 .command-rail {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 7px;
-    padding: 8px 9px;
-    background-color: var(--rail-bg);
-    background-image: radial-gradient(var(--rail-dot) 1px, transparent 1px);
-    background-size: 4px 4px;
-    border-left: 3px solid var(--bezel-ink);
-    box-shadow: inset 2px 0 0 var(--rail-hi);
-    min-height: 0;
-    overflow: hidden;
-  }
-  .rail-pane {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    min-height: 0;
-  }
-  .rail-pane.hidden { display: none; }
+  width: 248px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--panel);
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  padding: 8px;
+  overflow-y: auto;
+}
 
-  .brand-plate {
-    text-align: center;
-    padding: 2px 0 0;
-    flex-shrink: 0;
-  }
-  .brand-wordmark {
-    margin: 0;
-    font-family: 'Press Start 2P', monospace;
-    font-size: 14px;
-    font-weight: 900;
-    line-height: 1.28;
-    color: var(--led-gold);
-    letter-spacing: 0.02em;
-    text-shadow:
-      2px 0 0 #7a1018,
-      -2px 0 0 #7a1018,
-      0 2px 0 #7a1018,
-      0 -2px 0 #7a1018,
-      2px 2px 0 #14080a;
-  }
-  .brand-wordmark .yr { color: #ff595e; }
+.brand-plate {
+  text-align: center;
+  padding: 6px 4px;
+  background: #131929;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
 
-  /* Recessed Amber LED Telemetry Strip */
-  .led-panel {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 4px;
-    background: var(--led-bg);
-    border-top: 3px solid #090604;
-    border-left: 3px solid #090604;
-    border-right: 2px solid var(--rail-hi);
-    border-bottom: 2px solid var(--rail-hi);
-    padding: 4px 5px 3px;
-    flex-shrink: 0;
-  }
-  .led-cell {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    line-height: 1;
-  }
-  .led-lbl {
-    font-family: 'Silkscreen', monospace;
-    font-size: 8px;
-    font-weight: 700;
-    color: #d69854;
-    margin-bottom: 2px;
-  }
-  .led-val {
-    font-family: 'VT323', monospace;
-    font-size: 22px;
-    font-weight: 700;
-    line-height: 0.92;
-    color: var(--led-amber);
-    font-variant-numeric: tabular-nums;
-  }
-  .led-cell.saved .led-val { color: var(--led-green); }
-  .led-cell.timer .led-val { color: var(--led-gold); }
+.brand-wordmark {
+  font-family: var(--font-px);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text);
+}
 
-  /* Live Pixel Minimap + Release-Rate Rocker Strip */
-  .radar-row {
-    display: grid;
-    grid-template-columns: 1fr 68px;
-    gap: 5px;
-    align-items: stretch;
-    flex-shrink: 0;
-  }
-  .minimap-well {
-    background: #080d1a;
-    border-top: 2px solid #090604;
-    border-left: 2px solid #090604;
-    border-right: 2px solid var(--rail-hi);
-    border-bottom: 2px solid var(--rail-hi);
-    padding: 2px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 44px;
-  }
-  canvas#minimap {
-    width: 100%;
-    height: 100%;
-    display: block;
-    image-rendering: pixelated;
-    image-rendering: crisp-edges;
-  }
-  .rate-box {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    background: var(--led-bg);
-    border-top: 2px solid #090604;
-    border-left: 2px solid #090604;
-    border-right: 2px solid var(--rail-hi);
-    border-bottom: 2px solid var(--rail-hi);
-    padding: 2px 3px;
-  }
-  .rate-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    font-size: 7px;
-    color: #d69854;
-    line-height: 1;
-  }
-  .rate-top b {
-    font-family: 'VT323', monospace;
-    font-size: 16px;
-    color: var(--led-gold);
-    line-height: 0.85;
-  }
-  .rate-btns {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3px;
-  }
-  .rate-btn {
-    background: var(--key-face);
-    color: var(--ink-dark);
-    border-top: 2px solid var(--key-hi);
-    border-left: 2px solid var(--key-hi);
-    border-right: 2px solid var(--key-lo);
-    border-bottom: 2px solid var(--key-lo);
-    font-family: 'Press Start 2P', monospace;
-    font-size: 8px;
-    padding: 2px 0;
-    cursor: pointer;
-    line-height: 1;
-  }
-  .rate-btn:active { transform: translateY(1px); }
+.yr {
+  color: var(--gold);
+}
 
-  /* 2x3 Beveled Hardware Skill Keypad */
-  .skills-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-rows: minmax(52px, 72px);
-    gap: 6px;
-    flex: 0 1 auto;
-    align-content: center;
-    min-height: 0;
-  }
-  .skill-btn {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 2px;
-    padding: 3px 2px;
-    background: var(--key-face);
-    color: var(--ink-dark);
-    border-top: 3px solid var(--key-hi);
-    border-left: 3px solid var(--key-hi);
-    border-right: 3px solid var(--key-lo);
-    border-bottom: 3px solid var(--key-lo);
-    box-shadow: 0 0 0 1px #0d1018;
-    cursor: pointer;
-    font-family: 'Silkscreen', monospace;
-    min-height: 0;
-  }
-  .skill-btn:hover:not(:disabled) { background: #b0bddc; }
-  .skill-btn:active:not(:disabled) {
-    border-top-color: var(--key-lo);
-    border-left-color: var(--key-lo);
-    border-right-color: var(--key-hi);
-    border-bottom-color: var(--key-hi);
-    transform: translateY(1px);
-  }
-  .skill-btn.selected {
-    background: linear-gradient(180deg, #f5c249 0%, #e48600 100%);
-    border-top: 3px solid var(--key-active-hi);
-    border-left: 3px solid var(--key-active-hi);
-    border-right: 3px solid var(--key-active-lo);
-    border-bottom: 3px solid var(--key-active-lo);
-    box-shadow: 0 0 0 2px #ffd166;
-    color: #1a0f00;
-  }
-  .skill-btn:disabled {
-    background: #41485c;
-    border-top-color: #555e75;
-    border-left-color: #555e75;
-    border-right-color: #262b38;
-    border-bottom-color: #262b38;
-    color: #7d869e;
-    cursor: not-allowed;
-  }
-  .skill-btn:disabled .skill-icon { opacity: 0.35; filter: grayscale(1); }
-  .skill-btn.tut-pulse { animation: tutBlink 0.7s steps(2) infinite; }
-  @keyframes tutBlink {
-    0%   { box-shadow: 0 0 0 2px #ffd166; }
-    100% { box-shadow: 0 0 0 2px #ff3b3b; }
-  }
-  .skill-key {
-    position: absolute;
-    top: 2px;
-    left: 4px;
-    font-size: 8px;
-    font-weight: 700;
-    color: #36415e;
-  }
-  .skill-btn.selected .skill-key { color: #5c2e00; }
-  .skill-btn:disabled .skill-key { color: #677087; }
-  .skill-count {
-    position: absolute;
-    top: 2px;
-    right: 4px;
-    font-family: 'Press Start 2P', monospace;
-    font-size: 8px;
-    font-weight: 900;
-    color: var(--ink-dark);
-  }
-  .skill-btn:disabled .skill-count { color: #8c96b0; }
-  .skill-icon {
-    width: 26px;
-    height: 26px;
-    display: block;
-    image-rendering: pixelated;
-    shape-rendering: crispEdges;
-    margin-top: 3px;
-  }
-  .skill-name {
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    line-height: 1;
-  }
+.rail-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
 
-  /* Hazard-Striped Recessed NUKE Switch */
-  .nuke-housing {
-    padding: 4px;
-    background: repeating-linear-gradient(
-      -45deg,
-      #1b1e26 0px,
-      #1b1e26 4px,
-      #591118 4px,
-      #591118 8px
-    );
-    border-top: 2px solid #0b0d12;
-    border-left: 2px solid #0b0d12;
-    border-right: 2px solid var(--rail-hi);
-    border-bottom: 2px solid var(--rail-hi);
-    flex-shrink: 0;
-  }
-  .nuke-btn {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    padding: 5px 8px;
-    background: var(--nuke-red);
-    color: #fff;
-    border-top: 3px solid var(--nuke-hi);
-    border-left: 3px solid var(--nuke-hi);
-    border-right: 3px solid var(--nuke-lo);
-    border-bottom: 3px solid var(--nuke-lo);
-    font-family: 'Press Start 2P', monospace;
-    font-size: 9px;
-    cursor: pointer;
-    text-shadow: 1px 1px 0 #520006;
-  }
-  .nuke-btn:hover { background: #ff1e30; }
-  .nuke-btn:active { transform: translateY(1px); }
+.hidden {
+  display: none !important;
+}
 
-  /* Bottom 3 Hardware Transport Keys */
-  .transport-row {
-    display: grid;
-    grid-template-columns: 1.25fr 0.85fr 1.1fr;
-    gap: 5px;
-    flex-shrink: 0;
-  }
-  .ctrl-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 3px;
-    padding: 6px 3px;
-    background: var(--key-face);
-    color: var(--ink-dark);
-    border-top: 3px solid var(--key-hi);
-    border-left: 3px solid var(--key-hi);
-    border-right: 3px solid var(--key-lo);
-    border-bottom: 3px solid var(--key-lo);
-    font-family: 'Silkscreen', monospace;
-    font-size: 9px;
-    font-weight: 700;
-    cursor: pointer;
-    line-height: 1;
-    white-space: nowrap;
-  }
-  .ctrl-btn:hover { background: #b1bddb; }
-  .ctrl-btn:active { transform: translateY(1px); }
-  .ctrl-btn.active {
-    background: var(--key-active);
-    border-top-color: var(--key-active-hi);
-    border-left-color: var(--key-active-hi);
-    border-right-color: var(--key-active-lo);
-    border-bottom-color: var(--key-active-lo);
-    color: #1a0f00;
-  }
+.led-panel {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
 
-  /* =========================================================================
-     WORKSHOP EDITOR RAIL CONTROLS
-     ========================================================================= */
-  .ed-badge {
-    background: var(--led-bg);
-    border: 2px solid var(--rail-hi);
-    color: var(--led-gold);
-    text-align: center;
-    font-family: 'Press Start 2P', monospace;
-    font-size: 8px;
-    padding: 5px 4px;
-  }
-  .ed-tools {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 5px;
-  }
-  .ed-btn {
-    background: var(--key-face);
-    color: var(--ink-dark);
-    border-top: 2px solid var(--key-hi);
-    border-left: 2px solid var(--key-hi);
-    border-right: 2px solid var(--key-lo);
-    border-bottom: 2px solid var(--key-lo);
-    padding: 6px 4px;
-    font-family: 'Silkscreen', monospace;
-    font-size: 9px;
-    font-weight: 700;
-    cursor: pointer;
-    text-align: center;
-  }
-  .ed-btn.selected {
-    background: var(--key-active);
-    border-top-color: var(--key-active-hi);
-    border-left-color: var(--key-active-hi);
-    border-right-color: var(--key-active-lo);
-    border-bottom-color: var(--key-active-lo);
-    color: #1a0f00;
-  }
-  .ed-row {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 4px;
-  }
-  .ed-meta {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4px;
-    background: var(--led-bg);
-    border: 2px solid var(--rail-hi);
-    padding: 4px;
-    font-size: 8px;
-    color: #d69854;
-  }
-  .ed-meta button {
-    background: #283045;
-    color: var(--led-gold);
-    border: 1px solid #4b5980;
-    font-family: 'Silkscreen', monospace;
-    font-size: 8px;
-    padding: 3px 2px;
-    cursor: pointer;
-  }
+.led-cell {
+  background: #0d1220;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 5px 4px;
+  text-align: center;
+}
 
-  /* =========================================================================
-     FRAMELESS ARCADE TITLE SCREEN & HARDWARE OVERLAYS
-     ========================================================================= */
-  .overlay {
+.led-lbl {
+  display: block;
+  font-size: 9px;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.led-val {
+  display: block;
+  font-family: var(--font-px);
+  font-size: 10px;
+  color: var(--gold);
+}
+
+.led-cell.saved .led-val {
+  color: var(--green);
+}
+
+.led-cell.timer .led-val {
+  color: var(--blue);
+}
+
+.radar-row {
+  display: flex;
+  gap: 6px;
+  align-items: stretch;
+}
+
+.minimap-well {
+  flex: 1;
+  background: #080c16;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+#minimap {
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  display: block;
+}
+
+.rate-box {
+  width: 72px;
+  background: var(--panel-alt);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.rate-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  color: var(--muted);
+}
+
+.rate-top b {
+  color: var(--gold);
+}
+
+.rate-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+
+.rate-btn {
+  background: #141a2b;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 4px 0;
+  font-family: var(--font-px);
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.rate-btn:hover {
+  border-color: var(--gold);
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.skill-btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 7px 4px 5px;
+  background: var(--panel-alt);
+  color: var(--text);
+  border: 2px solid var(--border);
+  border-radius: 4px;
+  font-family: var(--font-ui);
+  cursor: pointer;
+}
+
+.skill-btn:hover {
+  border-color: var(--blue);
+}
+
+.skill-btn.selected {
+  background: #2b3c66;
+  border-color: var(--gold);
+}
+
+.skill-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.skill-key {
+  position: absolute;
+  top: 3px;
+  left: 4px;
+  font-size: 8px;
+  color: var(--muted);
+}
+
+.skill-count {
+  position: absolute;
+  top: 3px;
+  right: 4px;
+  font-family: var(--font-px);
+  font-size: 9px;
+  color: var(--gold);
+}
+
+.skill-icon {
+  width: 22px;
+  height: 22px;
+  image-rendering: pixelated;
+}
+
+.skill-name {
+  font-size: 9px;
+}
+
+.nuke-housing {
+  margin-top: auto;
+}
+
+.nuke-btn {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 12px;
+  background: #5c1922;
+  color: #fff;
+  border: 2px solid var(--red);
+  border-radius: 4px;
+  font-family: var(--font-px);
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.nuke-btn:hover {
+  background: var(--red);
+}
+
+.transport-row {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr 1fr;
+  gap: 5px;
+}
+
+.ctrl-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 7px 4px;
+  background: var(--panel-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-family: var(--font-ui);
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.ctrl-btn:hover,
+.ctrl-btn.active {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.overlay {
     position: absolute;
     inset: 0;
     z-index: 12;

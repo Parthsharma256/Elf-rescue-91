@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>ELF RESCUE '91 — Console Chrome Edition</title>
+<title>ELF RESCUE '91</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet">
@@ -27,7 +27,6 @@
 </div>
 
 <div id="app">
-  <!-- LEFT: BRUSHED-STEEL MONITOR CHASSIS -->
   <section class="monitor-chassis">
     <span class="screw tl"></span>
     <span class="screw tr"></span>
@@ -38,8 +37,6 @@
       <canvas id="game" width="320" height="180"></canvas>
       <div class="crt-overlay"></div>
       <div id="toast"></div>
-
-      <!-- FRAMELESS ARCADE TITLE OVERLAY -->
       <div class="overlay" id="titleOverlay">
         <h1 class="arcade-logo">ELF RESCUE <span class="yr">'91</span></h1>
         <div class="arcade-hero">
@@ -51,8 +48,6 @@
         </div>
         <div class="arcade-foot">1991 NORTH POLE WORKS</div>
       </div>
-
-      <!-- STAGE SELECT OVERLAY (3 PACKS x 4 STAGES = 12 STAGES) -->
       <div class="overlay hidden" id="levelOverlay">
         <div class="modal">
           <h2 class="title-logo">SELECT STAGE</h2>
@@ -68,8 +63,6 @@
           </div>
         </div>
       </div>
-
-      <!-- RESULT OVERLAY -->
       <div class="overlay hidden" id="resultOverlay">
         <div class="modal">
           <h2 class="title-logo" id="resTitle">SLEIGH SAVED!</h2>
@@ -87,8 +80,6 @@
           </div>
         </div>
       </div>
-
-      <!-- SHARE CODE MODAL (Editor Export / Import) -->
       <div class="overlay hidden" id="codeOverlay">
         <div class="modal">
           <h2 class="title-logo">LEVEL CODE</h2>
@@ -105,8 +96,6 @@
         </div>
       </div>
     </main>
-
-    <!-- SLIM HARDWARE CHASSIS FOOTER STRIP -->
     <div class="chassis-strip">
       <div class="chassis-stage">
         <span class="badge-lvl" id="hudLevelNum">FLURRY 1</span>
@@ -121,14 +110,10 @@
       </div>
     </div>
   </section>
-
-  <!-- RIGHT: CARBON-NAVY HALFTONE COMMAND RAIL -->
   <aside class="command-rail">
     <div class="brand-plate">
       <h1 class="brand-wordmark">ELF<br>RESCUE <span class="yr">'91</span></h1>
     </div>
-
-    <!-- PLAY MODE RAIL -->
     <div class="rail-pane" id="playRail">
       <div class="led-panel">
         <div class="led-cell">
@@ -144,8 +129,6 @@
           <span class="led-val" id="hudTime">2:00</span>
         </div>
       </div>
-
-      <!-- LIVE PIXEL MINIMAP + RELEASE RATE ROCKER -->
       <div class="radar-row">
         <div class="minimap-well">
           <canvas id="minimap" width="160" height="90"></canvas>
@@ -158,8 +141,6 @@
           </div>
         </div>
       </div>
-
-      <!-- 2x3 HARDWARE SKILL KEYPAD (LOCKED AT 6 CORE SKILLS) -->
       <div class="skills-grid" id="skillsRow"></div>
 
       <div class="nuke-housing">
@@ -180,8 +161,6 @@
         </button>
       </div>
     </div>
-
-    <!-- WORKSHOP EDITOR RAIL -->
     <div class="rail-pane hidden" id="editorRail">
       <div class="ed-badge">WORKSHOP EDITOR</div>
       <div class="ed-tools" id="edTools">

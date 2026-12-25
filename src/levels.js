@@ -1,5 +1,4 @@
 export const LEVELS = [
-  // ---------- PACK 1: FLURRY ----------
   {
     id: 0, pack: 0, code: 'FLURRY 1', name: 'JUST DIG!',
     hint: 'TAP DIG (3) THEN TAP AN ELF ABOVE THE CABIN!',
@@ -70,7 +69,6 @@ export const LEVELS = [
     }
   },
 
-  // ---------- PACK 2: BLIZZARD (One-Way Walls, Conveyors, Trampolines) ----------
   {
     id: 4, pack: 1, code: 'BLIZZARD 1', name: 'ONE-WAY WORKSHOP',
     hint: 'ONE-WAY WALLS ONLY BASH IN THE ARROW DIRECTION!',
@@ -81,14 +79,11 @@ export const LEVELS = [
     buildTerrain(t) {
       t.fillSnowRect(22, 74, 152, 18, true);
       t.fillSteelRect(22, 34, 10, 42);
-      // One-way right wall on upper deck
       t.fillOneWayRect(114, 42, 24, 32, 1);
       t.fillSteelRect(110, 32, 32, 10);
-      // Lower deck with one-way right gate
       t.fillSnowRect(154, 110, 88, 16, true);
       t.fillOneWayRect(194, 82, 22, 28, 1);
       t.fillSteelRect(190, 72, 30, 10);
-      // Exit deck
       t.fillSnowRect(210, 144, 98, 36, false);
       t.fillWaterRect(0, 164, 210, 16);
       t.fillSteelRect(210, 168, 98, 12);
@@ -158,7 +153,6 @@ export const LEVELS = [
     }
   },
 
-  // ---------- PACK 3: FROSTBITE (High-Skill Finale Stages) ----------
   {
     id: 8, pack: 2, code: 'FROSTBITE 1', name: 'TRAMPOLINE EXPRESS',
     hint: 'CHAIN TWO GIFT SPRINGS OVER THE FROZEN MOAT!',

@@ -106,7 +106,6 @@ export class Terrain {
         if (!this.inBounds(x, y)) continue;
         const lx = (x - x0) % 8;
         const ly = (y - y0) % 8;
-        // Crisp pixel chevron pointing right (or left)
         const cy = Math.abs(ly - 3.5);
         const arrowHit = dir > 0
           ? (lx === (5 - (cy | 0)) || lx === (4 - (cy | 0)))
@@ -214,7 +213,6 @@ export function createPackBackdrops() {
       const thresh = (bayer4[y & 3][x & 3] + 0.5) / 16;
       const col = frac > thresh ? skyBands[bi + 1] : skyBands[bi];
       px(x, y, col[0], col[1], col[2]);
-      // Subtle green pixel aurora ribbon on Frostbite pack
       if (packId === 2) {
         const ay = 34 + ((Math.sin(x * 0.045) * 10) | 0);
         if (Math.abs(y - ay) < 5 && ((x + y) & 1) === 0) {
@@ -224,7 +222,6 @@ export function createPackBackdrops() {
     }
   }
 
-  // Hand-plotted pixel crescent moon
   const mx = 276, my = 24;
   for (let dy = -10; dy <= 10; dy++) {
     for (let dx = -10; dx <= 10; dx++) {
@@ -235,7 +232,6 @@ export function createPackBackdrops() {
     }
   }
 
-  // Stepped pixel mountains
   const peaks = [[0,128],[46,86],[96,122],[156,78],[218,118],[274,88],[320,116]];
   for (let x = 0; x < W; x++) {
     let yTop = 120;
@@ -251,7 +247,6 @@ export function createPackBackdrops() {
     }
   }
 
-  // Pixel pine silhouettes
   for (let tx = 8; tx < W; tx += 26) {
     const base = 148 + ((tx * 11) % 16);
     for (let ty = base; ty < base + 14; ty++) { px(tx, ty, 20, 32, 58); px(tx + 1, ty, 20, 32, 58); }
